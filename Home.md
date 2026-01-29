@@ -5,8 +5,8 @@ Welcome to **Alec's Tamework!** a modular framework for adding taming, follow/ho
 This wiki lives inside the mod repo so it can be published as a GitHub Wiki with minimal edits. Each page is standalone Markdown.
 
 ## Getting Started
-- Start here: **Quick-Start**
-- Want the full reference? See **[Components](https://github.com/Alechilles/AlecsTamework/wiki/Components)** and **[Templates](https://github.com/Alechilles/AlecsTamework/wiki/Templates)**
+- Start here: [Quick-Start](https://github.com/Alechilles/AlecsTamework/wiki/Quick-Start)
+- Want the full reference? See [Components](https://github.com/Alechilles/AlecsTamework/wiki/Components) and [Templates](https://github.com/Alechilles/AlecsTamework/wiki/Templates)
 
 ## Pages
 - [Home](https://github.com/Alechilles/AlecsTamework/wiki)
