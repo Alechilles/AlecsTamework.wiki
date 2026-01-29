@@ -9,12 +9,12 @@ This wiki lives inside the mod repo so it can be published as a GitHub Wiki with
 - Want the full reference? See **Components** and **Templates**
 
 ## Pages
-- Home
-- Quick-Start
-- Components
-- Templates
-- Interactions-and-Items
-- Troubleshooting
+- [Home](https://github.com/Alechilles/AlecsTamework/wiki)
+- [Quick-Start](https://github.com/Alechilles/AlecsTamework/wiki/Quick-Start)
+- [Components](https://github.com/Alechilles/AlecsTamework/wiki/Components)
+- [Templates](https://github.com/Alechilles/AlecsTamework/wiki/Templates)
+- [Interactions-and-Items](https://github.com/Alechilles/AlecsTamework/wiki/Interactions-and-Items)
+- [Troubleshooting](https://github.com/Alechilles/AlecsTamework/wiki/Troubleshooting)
 
 ## Examples Included
 - `Template_Tamework_Example` + `Mob_Tamework_Example`
