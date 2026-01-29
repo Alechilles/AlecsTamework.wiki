@@ -1,6 +1,4 @@
-# Quick-Start
-
-This guide gets a tameable NPC working quickly using the included **Simple** template.
+This guide gets a tamable NPC working quickly using the included **Simple** template.
 
 ## 1) Add the dependency
 In your mod `manifest.json`, add a dependency on Tamework and ensure the mod can load assets:
