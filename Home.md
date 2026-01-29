@@ -6,7 +6,7 @@ This wiki lives inside the mod repo so it can be published as a GitHub Wiki with
 
 ## Getting Started
 - Start here: **Quick-Start**
-- Want the full reference? See **Components** and **Templates**
+- Want the full reference? See **[Components](https://github.com/Alechilles/AlecsTamework/wiki/Components)** and **[Templates](https://github.com/Alechilles/AlecsTamework/wiki/Templates)**
 
 ## Pages
 - [Home](https://github.com/Alechilles/AlecsTamework/wiki)
