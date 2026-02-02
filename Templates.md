@@ -1,4 +1,6 @@
-Templates wire Tamework components to your NPC states and expose parameters that variants can override.
+# Templates
+
+Templates wire Tamework components and the new plugin actions into your NPC states.
 
 ## Recommended structure
 - `StartState`: usually `Hold` for tamed mobs
@@ -7,7 +9,18 @@ Templates wire Tamework components to your NPC states and expose parameters that
 - `MotionControllerList`: required for walk/run animations
 - `StateTransitions`: sleep/wake transitions
 - `Instructions`: state-specific component wiring
-- `InteractionInstruction`: pickup/feed/hold/follow/defend logic
+- `InteractionInstruction`: capture/feed/hold/follow/defend logic
+
+## Owner & Tamed wiring
+In `InteractionInstruction`, the example templates wire:
+- Owner capture: `TameworkCaptureOwner`
+- Stranger capture: `TameworkCaptureStranger`
+- Wild capture: `TameworkCaptureWild`
+- Non-owner message: `TameworkDenyInteract`
+- Owner set on tame: `TameworkSetOwner`
+- Tamed flag: `TameworkSetTamed` (with `Value: true`) and `TameworkIsTamed`
+
+These actions expect the plugin item config to be present and the empty spawner item in hand.
 
 ## Required root fields
 These are not component parameters and must be set at the template root:

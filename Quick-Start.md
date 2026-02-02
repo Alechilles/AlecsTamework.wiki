@@ -1,11 +1,13 @@
-This guide gets a tamable NPC working quickly using the included **Simple** template.
+# Quick-Start
+
+This guide gets a tameable NPC working quickly using the included **Simple** template and the new plugin systems.
 
 ## 1) Add the dependency
 In your mod `manifest.json`, add a dependency on Tamework and ensure the mod can load assets:
 
 ```json
 "Dependencies": {
-  "Alechilles:Alec's Tamework!": "1.0.0"
+  "Alechilles:Alec's Tamework!": "1.1.0"
 },
 "IncludesAssetPack": true
 ```
@@ -14,28 +16,85 @@ In your mod `manifest.json`, add a dependency on Tamework and ensure the mod can
 Copy and customize:
 - `Server/NPC/Roles/_Core/Templates/Template_Tamework_Example_Simple.json`
 
-Keep the structure intact. This template already wires all components (IdleFollow, Hold, Defend, Sleep).
+This template already wires the new capture actions, owner checks, and tamed flag with the core behavior components.
+
+If you customize the tame/feeding interaction, keep **TameworkSetOwner** and **TameworkSetTamed** so ownership and the tamed flag persist.
 
 ## 3) Create a new NPC role
 Copy and customize:
 - `Server/NPC/Roles/Creature/Mammal/Mob_Tamework_Example_Simple.json`
 
-At minimum, set these:
+At minimum, modify:
 - `Appearance`
 - `NameTranslationKey`
-- `SpawnerEmptyItemID`, `SpawnerItemID` (if you want pickup)
+- `SpawnerEmptyItemID` (the empty spawner item IDs)
 - `FoodItemIDs` (if you want feeding)
 
-## 4) Add translations
+## 4) Create a spawner item
+Copy and customize:
+- `Server/Item/Items/EggSpawner/Spawner_Tamework_Example.json`
+
+The filled state uses the **TameworkSpawn** interaction. This spawns whatever the plugin captured into the item.
+Captured attachments are preserved automatically (no extra config required).
+
+## 5) Add your item config
+Create a config file in your mod:
+```
+<ModRoot>/Server/Tamework/Tamework_Items_Config.json
+```
+
+At minimum:
+```json
+{
+  "Items": {
+    "Your_Empty_Spawner": {
+      "Spawner": true,
+      "SpawnerRoleId": "YourNPC_RoleId",
+      "SpawnerFilledItemId": "*Your_Spawner_State_Filled",
+      "CaptureClearsOwner": true,
+      "SpawnAssignsOwner": true
+    }
+  }
+}
+```
+
+Optional server override (global):
+```
+<ServerRoot>/Tamework/Tamework_Items_Config_Override.json
+```
+
+
+## 5.5) Server settings (optional)
+Tamework writes a server settings file on first run:
+```
+<ServerRoot>/mods/Alec's Tamework!/tamework-settings.json
+```
+
+Optional server override (takes precedence if present):
+```
+<ServerRoot>/Tamework/tamework-settings.json
+```
+
+Current options:
+- `BlockOwnerDamage` (default **true**): prevents a pet's owner from damaging it.
+- `BlockAllPlayerDamageIfOwned` (default **false**): blocks any player damage if the pet has an owner.
+- `InvulnerableIfOwned` (default **false**): blocks all damage sources if the pet has an owner.
+
+
+## 6) Add translations
 Add to your `Server/Languages/en-US/server.lang`:
 ```
 npcRoles.YourMob.name=Your Mob Name
 items.YourSpawner.name=Your Spawner Name
 ```
 
-## 5) Spawn and test
-Use the existing spawner items or your own to spawn the NPC in-game.
+## 7) Spawn and test
+Use the spawner item to capture and spawn your NPC in-game.
 
 ---
 
-If you want the full configuration reference, jump to **Components** and **Templates**.
+If you want the full configuration reference, jump to **Actions-and-Sensors**, **Item-Config**, **Components**, and **Templates**.
+
+## CurseForge dependency setup (when uploading your mod)
+At the end of your file list, click **Add related project**, choose **Alec's Tamework!** for **Project Name**, and set **Dependency Type** to **Required Dependency** so CurseForge downloads Tamework automatically with your mod.
+

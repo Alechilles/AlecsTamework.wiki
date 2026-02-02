@@ -1,26 +1,53 @@
+# Interactions and Items
+
 Tamework templates include an example interaction flow that supports:
 - Picking up the NPC with an empty spawner item
 - Feeding with one of several food items
 - Toggling Hold / Follow / Defend
+- Owner-only gating and non-owner warnings
 
-## Item parameters
-These are typically configured on the NPC variant:
+## New interaction flow (recommended)
+The updated templates use these plugin actions/sensors:
+- `TameworkCaptureOwner`, `TameworkCaptureStranger`, `TameworkCaptureWild`
+- `TameworkIsOwner`, `TameworkHasOwner`
+- `TameworkDenyInteract`
+- `TameworkSetOwner` (set owner on tame)
+- `TameworkSetTamed` + `TameworkIsTamed`
+
+## Spawner items
+Spawner items use the **TameworkSpawn** interaction when filled:
+
+```json
+"Interactions": {
+  "Primary": {
+    "Interactions": [
+      {
+        "Type": "TameworkSpawn",
+        "SpawnerRoleId": "Mob_Tamework_Example",
+        "EmptyItemId": "Spawner_Tamework_Example",
+        "SpawnAssignsOwner": true,
+        "AllowUncaptured": false
+      }
+    ]
+  }
+}
+```
+
+The spawn interaction uses metadata captured by the plugin (attachments, owner, etc.).
+Captured NPC attachments are serialized and restored on spawn, so random variants keep their attachment setup.
+
+## Item parameters used by templates
+Configured on the NPC variant:
 - `SpawnerEmptyItemID` (array of item IDs)
-- `SpawnerItemID` (filled spawner item)
 - `FoodItemIDs` (array of acceptable foods)
 - `InteractSoundHold`, `InteractSoundFollow`, `InteractSoundDefend`, `InteractSoundFeed`, `InteractSoundPickUp`
 
-## Spawner items
-The repo includes example spawner items:
-- `Spawner_Tamework_Example`
-- `Spawner_Tamework_Example_Empty`
+## Example items included
+- `Server/Item/Items/EggSpawner/Spawner_Tamework_Example.json`
 
-You can reuse them or create your own by copying the JSON in:
-`Server/Item/Items/EggSpawner/`
+## Example interaction order
+1) **Pick up** if player holds an empty spawner
+2) **Feed** if player holds a food item (often sets owner + tamed)
+3) **Toggle** hold/follow/defend
 
-## Interaction flow summary
-1) **Pick up** if player is holding an empty spawner
-2) **Feed** if player is holding a food item
-3) **Toggle** states when interacting normally
-
-If you want a different interaction order or context, edit the `InteractionInstruction` block in your template.
+If you want a different order or logic, edit the `InteractionInstruction` block in your template.

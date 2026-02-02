@@ -1,6 +1,24 @@
-Tamework is built from a few reusable NPC instruction components. Your template wires these into states.
+# Components
 
-## Component_Tamework_Instruction_IdleFollow
+Tamework includes both **NPC instruction components** (JSON) and **ECS components** (plugin) that persist through reloads.
+
+## ECS Components (persisted)
+These are registered by the plugin and saved on NPCs.
+
+### TameworkOwnerComponent
+- Stores owner UUID + owner name.
+- Used by owner/stranger sensors and capture gating.
+
+### TameworkTamedComponent
+- Stores a boolean tamed flag (defaults to false).
+- Set via the **TameworkSetTamed** action.
+- Checked by **TameworkIsTamed** sensor.
+
+---
+
+## JSON Instruction Components
+
+### Component_Tamework_Instruction_IdleFollow
 **Purpose:** Follow/idle behavior while tamed and in `Idle` state.
 
 **Required wiring:**
@@ -16,7 +34,7 @@ Tamework is built from a few reusable NPC instruction components. Your template 
 - `FollowMaintainTimeoutRange`
 - `FollowSpinPreDelayRange`, `FollowSpinAnimation`, `FollowSpinIdleDurationRange`
 
-## Component_Tamework_Instruction_Hold
+### Component_Tamework_Instruction_Hold
 **Purpose:** Hold/stay behavior with optional idle flavor animations and naps.
 
 **Required wiring:**
@@ -29,7 +47,7 @@ Tamework is built from a few reusable NPC instruction components. Your template 
 - `DayTimePeriod`, `DayTimeNapWeight`, `AlwaysSleepAtNight`
 - `HearingRange`, `CanHear`, `ReactToNPCs`, `Attitudes`
 
-## Component_Tamework_Instruction_Defend
+### Component_Tamework_Instruction_Defend
 **Purpose:** Combat logic for defending the owner when in `Defend` state.
 
 **Required wiring:**
@@ -44,13 +62,13 @@ Tamework is built from a few reusable NPC instruction components. Your template 
 - `CombatStrafeWeight`, `CombatDirectWeight`, `CombatAlwaysMovingWeight`, `CombatRelativeTurnSpeed`
 - `ChaseRelativeSpeed`, `AdditionalCombatBehaviorMacroElement`
 
-## Component_Tamework_Instruction_Intelligent_Chase
+### Component_Tamework_Instruction_Intelligent_Chase
 **Purpose:** Smart chase behavior used by Defend during combat.
 
 **Key parameters:**
 - `ViewRange`, `HearingRange`, `RelativeSpeed`, `StopDistance`, `SlowDownDistance`, `AvoidGroup`
 
-## Component_Tamework_Instruction_Sleep
+### Component_Tamework_Instruction_Sleep
 **Purpose:** Sleep state logic including naps and wakeups.
 
 **Required wiring:**
@@ -61,7 +79,7 @@ Tamework is built from a few reusable NPC instruction components. Your template 
 - `DayTimePeriod`, `DayTimeNapWeight`, `DayTimeNapTimeRange`
 - `HearingRange`, `Attitudes`, `FlockArray`
 
-## Component_Tamework_Instruction_Sleep_Nap
+### Component_Tamework_Instruction_Sleep_Nap
 **Purpose:** Internal nap timing used by `Sleep`.
 
 You typically do not call this directly; it is used by `Component_Tamework_Instruction_Sleep`.

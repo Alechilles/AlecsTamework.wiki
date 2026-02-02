@@ -1,0 +1,70 @@
+# Item Config
+
+Tamework reads per-item configuration from JSON files located in mod folders.
+
+## Config file location
+Each mod can provide its own config file:
+```
+<ModRoot>/Server/Tamework/Tamework_Items_Config.json
+```
+
+Optional server override (applies globally):
+```
+<ServerRoot>/Tamework/Tamework_Items_Config_Override.json
+```
+
+## Schema
+```json
+{
+  "Items": {
+    "Your_Empty_Spawner": {
+      "Spawner": true,
+      "SpawnerRoleId": "YourNPC_RoleId",
+      "SpawnerFilledItemId": "*Your_Spawner_State_Filled",
+      "CaptureClearsOwner": true,
+      "SpawnAssignsOwner": true,
+      "OwnerRestricted": true,
+      "SpawnerAllowUncaptured": false,
+      "SpawnerIconDefault": "Icons/ItemsGenerated/YourIcon.png",
+      "SpawnerIconOverrides": [
+        {
+          "Attachments": { "Coat": "Missy" },
+          "Icon": "Icons/ItemsGenerated/YourIcon_Missy.png"
+        }
+      ]
+    }
+  }
+}
+```
+
+## Field reference
+- **Spawner**: Enable the spawner feature for this item.
+- **SpawnerRoleId**: Role ID to use when spawning if no captured role metadata is present.
+- **SpawnerFilledItemId**: Filled state item ID (used when swapping the item on capture).
+- **CaptureClearsOwner**: If true, clear owner on capture (for trading).
+- **SpawnAssignsOwner**: If true, set the owner on spawn to the player who used the spawner.
+- **OwnerRestricted**: If true, only the owner can capture the NPC.
+- **SpawnerAllowUncaptured**: If true, allow spawning even if the item lacks capture metadata.
+- **SpawnerIconDefault**: Default icon override applied when captured metadata exists.
+- **SpawnerIconOverrides**: Optional attachment->icon mapping.
+  These attachment keys are matched against the captured attachment map saved on the item.
+
+## Icon overrides per variation
+Use `SpawnerIconOverrides` to swap the capture item icon based on captured attachments. Each entry matches against the saved attachment map and, if all keys match, replaces the icon path with the override.
+
+Example:
+```json
+{
+  "SpawnerIconDefault": "Icons/ItemsGenerated/Egg_Spawner_Cat.png",
+  "SpawnerIconOverrides": [
+    {
+      "Attachments": { "Coat": "Missy" },
+      "Icon": "Icons/ItemsGenerated/Egg_Spawner_Cat_Missy.png"
+    },
+    {
+      "Attachments": { "Coat": "Nyxie" },
+      "Icon": "Icons/ItemsGenerated/Egg_Spawner_Cat_Nyxie.png"
+    }
+  ]
+}
+```

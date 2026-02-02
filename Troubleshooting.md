@@ -1,3 +1,20 @@
+# Troubleshooting
+
+## Item config not loading
+Make sure you created:
+```
+<ModRoot>/Server/Tamework/Tamework_Items_Config.json
+```
+
+Common issues:
+- Wrong filename or folder casing
+- JSON syntax errors
+
+## Capture actions do nothing
+- Ensure the empty spawner item is listed in `SpawnerEmptyItemID` on the NPC variant.
+- Ensure the item is in your `Tamework_Items_Config.json` with `Spawner: true`.
+- Verify `SpawnerFilledItemId` is set so the plugin can swap the item state.
+
 ## NPC builder error: Parameters section invalid
 You cannot put comments or non-parameter objects inside `Parameters`. Only parameter objects are allowed.
 
@@ -21,6 +38,8 @@ Check attitudes:
 - Set `DefaultPlayerAttitude` to `Neutral` or `Friendly`
 - Ensure your AttitudeGroup is configured appropriately
 
-## Components failing due to missing state
-Components with local states require `DefaultState` and proper wiring in the template.
-If you see errors about missing states, verify the `State` and `DefaultSubState` settings.
+## Icon override not applying 
+Confirm `SpawnerIconDefault` exists and `SpawnerIconOverrides` attachment keys match the captured attachment map exactly.
+
+## Server override not found 
+Ensure override files are in `<ServerRoot>/Tamework/...` and mod-level files are in `<ModRoot>/Server/Tamework/...`
