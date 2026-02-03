@@ -6,6 +6,13 @@ Make sure you created:
 <ModRoot>/Server/Tamework/Tamework_Items_Config.json
 ```
 
+Local per-world overrides (singleplayer/local):
+```
+<UserData>/Saves/<World>/mods/<ModName>/Tamework_Items_Config.json
+```
+- `<ModName>` comes from the mod's **manifest.json Name**.
+- The local file is auto-created **empty**; leave it empty to inherit defaults.
+
 Common issues:
 - Wrong filename or folder casing
 - JSON syntax errors

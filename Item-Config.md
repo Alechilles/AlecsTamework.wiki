@@ -13,6 +13,16 @@ Optional server override (applies globally):
 <ServerRoot>/Tamework/Tamework_Items_Config_Override.json
 ```
 
+
+## Local per-world overrides (singleplayer/local)
+Tamework will also load per-world overrides from:
+```
+<UserData>/Saves/<World>/mods/<ModName>/Tamework_Items_Config.json
+```
+- `<ModName>` comes from the mod's **manifest.json Name**.
+- This file is auto-created **empty** if the mod ships a `Server/Tamework/Tamework_Items_Config.json`.
+- Entries here load **after** mod defaults and override matching items.
+
 ## Schema
 ```json
 {

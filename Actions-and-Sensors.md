@@ -19,6 +19,17 @@ Sets the NPC owner to the interacting player. Typically used on the tame/feeding
 ### TameworkDenyInteract
 Sends a non-owner interaction warning in chat. Use this to block interaction feedback without capture.
 
+
+### TameworkDenyCaptureUntamed
+Blocks capture if the NPC is not tamed and shows a warning. Optional food list:
+```json
+{
+  "Type": "TameworkDenyCaptureUntamed",
+  "FoodItemIDs": { "Compute": "FoodItemIDs" }
+}
+```
+If `FoodItemIDs` is omitted, the message is the default untamed warning.
+
 ### TameworkSetTamed
 Sets the tamed flag on the NPC. Default is **false**.
 

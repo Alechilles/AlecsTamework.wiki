@@ -11,6 +11,7 @@ The updated templates use these plugin actions/sensors:
 - `TameworkCaptureOwner`, `TameworkCaptureStranger`, `TameworkCaptureWild`
 - `TameworkIsOwner`, `TameworkHasOwner`
 - `TameworkDenyInteract`
+- `TameworkDenyCaptureUntamed` (blocks capture until tamed; optional food list)
 - `TameworkSetOwner` (set owner on tame)
 - `TameworkSetTamed` + `TameworkIsTamed`
 
@@ -46,8 +47,9 @@ Configured on the NPC variant:
 - `Server/Item/Items/EggSpawner/Spawner_Tamework_Example.json`
 
 ## Example interaction order
-1) **Pick up** if player holds an empty spawner
-2) **Feed** if player holds a food item (often sets owner + tamed)
-3) **Toggle** hold/follow/defend
+1) **Pick up** if player holds an empty spawner (when tamed)
+2) **Deny capture** if player holds a spawner but the NPC is not tamed
+3) **Feed** if player holds a food item (often sets owner + tamed)
+4) **Toggle** hold/follow/defend
 
 If you want a different order or logic, edit the `InteractionInstruction` block in your template.

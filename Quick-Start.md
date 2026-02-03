@@ -64,13 +64,28 @@ Optional server override (global):
 ```
 
 
+Local per-world override (auto-created empty):
+```
+<UserData>/Saves/<World>/mods/<ModName>/Tamework_Items_Config.json
+```
+- `<ModName>` is the **Name** in the mod's manifest.
+- Leave this file empty to keep mod defaults; add only overrides.
+
+
 ## 5.5) Server settings (optional)
-Tamework writes a server settings file on first run:
+Tamework writes a **single settings file for the framework** (not per-mod).
+
+Dedicated server:
 ```
 <ServerRoot>/mods/Alec's Tamework!/tamework-settings.json
 ```
 
-Optional server override (takes precedence if present):
+Local/singleplayer:
+```
+<UserData>/Saves/<World>/mods/Alec's Tamework!/tamework-settings.json
+```
+
+Optional server override (dedicated server only; takes precedence if present):
 ```
 <ServerRoot>/Tamework/tamework-settings.json
 ```
@@ -97,4 +112,3 @@ If you want the full configuration reference, jump to **Actions-and-Sensors**, *
 
 ## CurseForge dependency setup (when uploading your mod)
 At the end of your file list, click **Add related project**, choose **Alec's Tamework!** for **Project Name**, and set **Dependency Type** to **Required Dependency** so CurseForge downloads Tamework automatically with your mod.
-

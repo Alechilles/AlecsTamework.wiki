@@ -12,12 +12,19 @@ Captured attachments are stored on the spawner item and restored on spawn, so ra
 
 
 ## Server Settings
-Tamework auto-creates:
+Tamework auto-creates a **single settings file for the framework** (not per-mod):
+
+Dedicated server:
 ```
 <ServerRoot>/mods/Alec's Tamework!/tamework-settings.json
 ```
 
-Optional server override (takes precedence if present):
+Local/singleplayer:
+```
+<UserData>/Saves/<World>/mods/Alec's Tamework!/tamework-settings.json
+```
+
+Optional server override (dedicated server only; takes precedence if present):
 ```
 <ServerRoot>/Tamework/tamework-settings.json
 ```
@@ -25,6 +32,16 @@ Optional server override (takes precedence if present):
 - `BlockOwnerDamage` (default **true**): blocks pet damage from its owner.
 - `BlockAllPlayerDamageIfOwned` (default **false**): blocks any player damage if the pet has an owner.
 - `InvulnerableIfOwned` (default **false**): blocks all damage sources if the pet has an owner.
+
+
+## Local Mod Overrides (Items)
+For singleplayer/local worlds, each mod can override item behavior per-world at:
+```
+<UserData>/Saves/<World>/mods/<ModName>/Tamework_Items_Config.json
+```
+- `<ModName>` comes from the mod's **manifest.json Name** (not the zip filename).
+- This file is auto-created **empty** if the mod ships a `Server/Tamework/Tamework_Items_Config.json`.
+- Leave it empty to inherit mod defaults; add only the items you want to override.
 
 
 ## Pages
@@ -44,5 +61,3 @@ Optional server override (takes precedence if present):
 - `Spawner_Tamework_Example`
 
 These are meant to be copied and customized for your own mobs, or used as a reference to add the components and new capture/spawn systems to your pre-existing mobs.
-
-
