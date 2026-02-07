@@ -18,8 +18,8 @@ These are registered by the plugin and saved on NPCs.
 
 ## JSON Instruction Components
 
-### Component_Tamework_Instruction_IdleFollow
-**Purpose:** Follow/idle behavior while tamed and in `Idle` state.
+### Component_Tamework_Instruction_Follow_Advanced
+**Purpose:** Advanced follow behavior that maintains line-of-sight and strafes around the player.
 
 **Required wiring:**
 - Use inside `State: Idle`.
@@ -33,6 +33,30 @@ These are registered by the plugin and saved on NPCs.
 - `FollowMoveThreshold`, `FollowRelativeForwardsSpeed`, `FollowRelativeBackwardsSpeed`
 - `FollowMaintainTimeoutRange`
 - `FollowSpinPreDelayRange`, `FollowSpinAnimation`, `FollowSpinIdleDurationRange`
+
+### Component_Tamework_Instruction_Follow_Simple_TP
+**Purpose:** Simple follow + teleport when too far (no line-of-sight/strafe logic).
+
+**Required wiring:**
+- Use inside `State: Follow`.
+- Pass `MasterTargetSlot` (target slot that stores the owner).
+
+**Key parameters:**
+- `MasterTargetSlot`
+- `FollowLockOnRange`
+- `FollowSeekSlowDownDistance`, `FollowSeekStopDistance`, `FollowSeekRelativeSpeed`
+
+### Component_Tamework_Instruction_Follow_Simple
+**Purpose:** Basic follow behavior without line-of-sight or strafing.
+
+**Required wiring:**
+- Use inside `State: Follow`.
+- Pass `MasterTargetSlot`.
+
+**Key parameters:**
+- `MasterTargetSlot`
+- `FollowSeekSlowDownDistance`, `FollowSeekStopDistance`, `FollowSeekRelativeSpeed`
+
 
 ### Component_Tamework_Instruction_Hold
 **Purpose:** Hold/stay behavior with optional idle flavor animations and naps.
@@ -83,3 +107,6 @@ These are registered by the plugin and saved on NPCs.
 **Purpose:** Internal nap timing used by `Sleep`.
 
 You typically do not call this directly; it is used by `Component_Tamework_Instruction_Sleep`.
+
+
+

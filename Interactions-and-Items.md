@@ -53,3 +53,24 @@ Configured on the NPC variant:
 4) **Toggle** hold/follow/defend
 
 If you want a different order or logic, edit the `InteractionInstruction` block in your template.
+
+## Mounting (optional)
+For mountable NPCs, gate mounting behind tamed/owner state and a player movement filter.
+Example (crouch to mount):
+```json
+{
+  "Type": "And",
+  "Sensors": [
+    { "Type": "TameworkIsTamed" },
+    { "Type": "TameworkIsOwner" },
+    {
+      "Type": "Target",
+      "TargetSlot": { "Compute": "MasterTargetSlot" },
+      "Filters": [
+        { "Type": "MovementState", "State": "CROUCHING" }
+      ]
+    }
+  ]
+}
+```
+

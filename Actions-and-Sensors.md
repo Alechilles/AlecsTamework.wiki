@@ -53,3 +53,12 @@ True when the NPC has an owner.
 
 ### TameworkIsTamed
 True when the NPC's tamed flag is set.
+
+---
+
+## Commands
+- `/tw getowner` prints the owner name + UUID (when available).
+- `/tw setowner` sets the owner name + UUID to the current player
+- `/tw setowner <UUID>` sets the owner UUID to the specified UUID.
+- `/tw gettamed` prints the current tamed status for the targeted NPC.
+- `/tw settamed` toggles the tamed flag on the targeted NPC.

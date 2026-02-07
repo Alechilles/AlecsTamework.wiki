@@ -11,6 +11,15 @@ Captured attachments are stored on the spawner item and restored on spawn, so ra
 - Want the full reference? See [Components](https://github.com/Alechilles/AlecsTamework/wiki/Components) and [Templates](https://github.com/Alechilles/AlecsTamework/wiki/Templates)
 
 
+
+
+## Commands
+- `/tw getowner` prints the owner name + UUID (when available).
+- `/tw setowner` sets the owner name + UUID to the current player
+- `/tw setowner <UUID>` sets the owner UUID to the specified UUID.
+- `/tw gettamed` prints the current tamed status for the targeted NPC.
+- `/tw settamed` toggles the tamed flag on the targeted NPC.
+
 ## Server Settings
 Tamework auto-creates a **single settings file for the framework** (not per-mod):
 
@@ -58,6 +67,7 @@ For singleplayer/local worlds, each mod can override item behavior per-world at:
 ## Examples Included
 - `Template_Tamework_Example` + `Mob_Tamework_Example`
 - `Template_Tamework_Example_Simple` + `Mob_Tamework_Example_Simple`
+- `Template_Tamework_Example_Hytalor` + `Mob_Tamework_Example_Hytalor` (Hytalor patch example)
 - `Spawner_Tamework_Example`
 
 These are meant to be copied and customized for your own mobs, or used as a reference to add the components and new capture/spawn systems to your pre-existing mobs.

@@ -50,3 +50,4 @@ If your mob uses looping sit/lie animations, add another transition to clear or 
 ## Examples
 - Full: `Template_Tamework_Example.json`
 - Minimal: `Template_Tamework_Example_Simple.json`
+- Hytalor: `Template_Tamework_Example_Hytalor.json` + patch (`Server/Patch/Tamework_Example_Hytalor_Patch.json`)
