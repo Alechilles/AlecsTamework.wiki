@@ -37,6 +37,22 @@ Spawner items use the **TameworkSpawn** interaction when filled:
 The spawn interaction uses metadata captured by the plugin (attachments, owner, etc.).
 Captured NPC attachments are serialized and restored on spawn, so random variants keep their attachment setup.
 
+## Spawner-only capture/spawn (no role interaction chain)
+You can rely on the spawner item alone for capture and spawn without adding any capture logic to the NPC template.
+Use the **TameworkSpawn** interaction on the spawner item; the plugin will:
+- Capture when the item is empty and you click a valid NPC
+- Spawn when the item is filled
+
+Capture gating (tamed/owner/allowlist/denylist) is driven by `Tamework_Items_Config.json`.
+Role templates can skip capture instructions entirely when using this flow.
+
+### Capture/spawn effects (optional)
+You can play a particle and/or sound at the NPC when **capture** or **spawn** succeeds.
+Configure these per item in `Tamework_Items_Config.json` using:
+- `SpawnerParticleSystem` (particle spawner asset ID)
+- `SpawnerSoundEvent` (sound event ID)
+If omitted or blank, nothing plays.
+
 ## Item parameters used by templates
 Configured on the NPC variant:
 - `SpawnerEmptyItemID` (array of item IDs)

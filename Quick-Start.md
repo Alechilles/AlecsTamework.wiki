@@ -37,6 +37,11 @@ Copy and customize:
 The filled state uses the **TameworkSpawn** interaction. This spawns whatever the plugin captured into the item.
 Captured attachments are preserved automatically (no extra config required).
 
+**Spawner-only capture:**
+If you don't want capture logic in the NPC template, you can use **TameworkSpawn** on the spawner item alone.
+When the item is empty, Tamework will attempt capture on click; when filled, it will spawn.
+All capture gating is driven by the item config (`RequireTamed`, `OwnerRestricted`, allow/deny lists).
+
 ## 5) Add your item config
 Create a config file in your mod:
 ```
@@ -56,6 +61,12 @@ At minimum:
     }
   }
 }
+```
+
+Optional capture/spawn effects (disabled by default):
+```json
+"SpawnerParticleSystem": "Poof_Small",
+"SpawnerSoundEvent": "Your_SFX_Event"
 ```
 
 Optional server override (global):
@@ -112,3 +123,4 @@ If you want the full configuration reference, jump to **Actions-and-Sensors**, *
 
 ## CurseForge dependency setup (when uploading your mod)
 At the end of your file list, click **Add related project**, choose **Alec's Tamework!** for **Project Name**, and set **Dependency Type** to **Required Dependency** so CurseForge downloads Tamework automatically with your mod.
+

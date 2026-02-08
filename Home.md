@@ -19,6 +19,7 @@ Captured attachments are stored on the spawner item and restored on spawn, so ra
 - `/tw setowner <UUID>` sets the owner UUID to the specified UUID.
 - `/tw gettamed` prints the current tamed status for the targeted NPC.
 - `/tw settamed` toggles the tamed flag on the targeted NPC.
+- `/tw reloadconfig` reloads item configs (`Tamework_Items_Config.json`).
 
 ## Server Settings
 Tamework auto-creates a **single settings file for the framework** (not per-mod):

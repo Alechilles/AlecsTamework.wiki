@@ -14,6 +14,7 @@ Local per-world overrides (singleplayer/local):
 - The local file is auto-created **empty**; leave it empty to inherit defaults.
 
 Common issues:
+- If you edit configs while the server is running, run `/tw reloadconfig` to re-read them.
 - Wrong filename or folder casing
 - JSON syntax errors
 
