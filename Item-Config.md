@@ -17,7 +17,10 @@ Example: an empty item Egg_Spawner_Cat_Empty should have a config with Id = Egg_
 {
   "Id": "Spawner_Tamework_Example",
   "FilledItemId": "*Spawner_Tamework_Example_State_Filled",
-  "AllowedRoles": { "Mode": "AllowAll" },
+  "AllowedRoles": {
+    "Mode": "Allowlist",
+    "Allowlist": ["YourNPC_RoleId"]
+  },
   "Capture": {
     "ClearsOwner": true,
     "RequireTamed": true,
@@ -39,9 +42,10 @@ Example: an empty item Egg_Spawner_Cat_Empty should have a config with Id = Egg_
 }
 ~~~
 Notes:
-- **AllowAll** (default): all roles allowed.
-- **Allowlist**: only roles in Allowlist are allowed.
+- **Allowlist** (default): only roles in Allowlist are allowed.
+- **AllowAll**: all roles allowed (use sparingly).
 - **Denylist**: all roles allowed **except** those in Denylist.
+- If Allowlist is selected and the list is empty, nothing can be captured/spawned.
 
 ## Capture settings
 ~~~json

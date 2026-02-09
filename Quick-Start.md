@@ -53,7 +53,10 @@ At minimum:
 {
   "Id": "Your_Empty_Spawner",
   "FilledItemId": "*Your_Spawner_State_Filled",
-  "AllowedRoles": { "Mode": "AllowAll" },
+  "AllowedRoles": {
+    "Mode": "Allowlist",
+    "Allowlist": ["YourNPC_RoleId"]
+  },
   "Capture": {
     "ClearsOwner": true,
     "RequireTamed": true,
