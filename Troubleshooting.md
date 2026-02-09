@@ -1,53 +1,51 @@
 # Troubleshooting
 
-## Item config not loading
-Make sure you created:
-```
-<ModRoot>/Server/Tamework/Tamework_Items_Config.json
-```
-
-Local per-world overrides (singleplayer/local):
-```
-<UserData>/Saves/<World>/mods/<ModName>/Tamework_Items_Config.json
-```
-- `<ModName>` comes from the mod's **manifest.json Name**.
-- The local file is auto-created **empty**; leave it empty to inherit defaults.
+## Spawner config asset not loading
+Make sure you created a SpawnerConfig asset at:
+~~~
+<ModRoot>/Server/Tamework/Items/Spawners/<YourSpawnerId>.json
+~~~
 
 Common issues:
-- If you edit configs while the server is running, run `/tw reloadconfig` to re-read them.
+- Asset Id does not match the **empty spawner item ID**
 - Wrong filename or folder casing
 - JSON syntax errors
+- After editing assets, run /tw reloadconfig
 
 ## Capture actions do nothing
-- Ensure the empty spawner item is listed in `SpawnerEmptyItemID` on the NPC variant.
-- Ensure the item is in your `Tamework_Items_Config.json` with `Spawner: true`.
-- Verify `SpawnerFilledItemId` is set so the plugin can swap the item state.
+- Ensure the empty spawner item is listed in SpawnerEmptyItemID on the NPC variant.
+- Ensure there is a SpawnerConfig asset whose Id matches the empty spawner item.
+- Confirm AllowedRoles permits the NPC role.
+- Check Capture.RequireTamed and owner restrictions.
+
+## Spawn does nothing
+- The spawner item must be in its **filled** state (captured metadata present).
+- FilledItemId must point to the filled state item.
+- Check Spawn.OwnerRestricted / Spawn.RequireOwner if you are testing with a non-owner.
 
 ## NPC builder error: Parameters section invalid
-You cannot put comments or non-parameter objects inside `Parameters`. Only parameter objects are allowed.
+You cannot put comments or non-parameter objects inside Parameters. Only parameter objects are allowed.
 
 ## Parameter ... not computable (yet)
-Some root fields do not allow `Compute`:
-- `ApplySeparation` and `Separation*` values
+Some root fields do not allow Compute:
+- ApplySeparation and Separation* values
 Set these as literal values on the template root, not as parameters.
 
 ## Item does not exist
 Make sure your mod has:
-- `"IncludesAssetPack": true` in `manifest.json`
-- Correct item IDs in your NPC `Modify` block
+- "IncludesAssetPack": true in manifest.json
+- Correct item IDs in your NPC Modify block
 
 ## NPC slides instead of walking
 Usually a motion controller issue or a looping status animation:
-- Ensure `MotionControllerList` includes Gravity/Jump/etc (see Example template)
+- Ensure MotionControllerList includes Gravity/Jump/etc (see Example template)
 - Clear Status animations when leaving Hold/Sleep if needed
 
 ## NPC attacks player in Defend
 Check attitudes:
-- Set `DefaultPlayerAttitude` to `Neutral` or `Friendly`
+- Set DefaultPlayerAttitude to Neutral or Friendly
 - Ensure your AttitudeGroup is configured appropriately
 
-## Icon override not applying 
-Confirm `SpawnerIconDefault` exists and `SpawnerIconOverrides` attachment keys match the captured attachment map exactly.
-
-## Server override not found 
-Ensure override files are in `<ServerRoot>/Tamework/...` and mod-level files are in `<ModRoot>/Server/Tamework/...`
+## Icon override not applying
+Confirm IconDefault exists and IconOverrides attachment keys match the captured attachment map exactly.
+For role-scoped overrides, confirm IconOverridesByRole uses the correct role ID key.
