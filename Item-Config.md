@@ -1,21 +1,20 @@
 # Spawner Config (Assets)
 
-Tamework spawner items are configured via **SpawnerConfig** assets (not Tamework_Items_Config.json).
+Tamework spawner items are configured via `TwSpawnerConfig` assets.
 Each asset describes capture/spawn rules, effects, and icon overrides for a single spawner item.
 
-## Asset location
+**Asset Location**
 Place spawner configs in your mod at:
-~~~
+```
 <ModRoot>/Server/Tamework/Items/Spawners/*.json
-~~~
+```
 
-**Asset Id should match the empty spawner item ID.**
-Example: an empty item Egg_Spawner_Cat_Empty should have a config with Id = Egg_Spawner_Cat_Empty.
+The config id is the filename, but `EmptyItemId` determines which empty spawner item uses this config.
 
-## Minimal example
-~~~json
+**Minimal Example**
+```json
 {
-  "Id": "Spawner_Tamework_Example",
+  "EmptyItemId": "Spawner_Tamework_Example",
   "FilledItemId": "*Spawner_Tamework_Example_State_Filled",
   "AllowedRoles": {
     "Mode": "Allowlist",
@@ -31,24 +30,22 @@ Example: an empty item Egg_Spawner_Cat_Empty should have a config with Id = Egg_
     "OwnerRestricted": true
   }
 }
-~~~
+```
 
-## Allowed Roles
-~~~json
+**Allowed Roles**
+```json
 "AllowedRoles": {
   "Mode": "AllowAll" | "Allowlist" | "Denylist",
   "Allowlist": ["RoleIdA", "RoleIdB"],
   "Denylist": ["RoleIdX"]
 }
-~~~
+```
 Notes:
-- **Allowlist** (default): only roles in Allowlist are allowed.
-- **AllowAll**: all roles allowed (use sparingly).
-- **Denylist**: all roles allowed **except** those in Denylist.
-- If Allowlist is selected and the list is empty, nothing can be captured/spawned.
+- `Allowlist` is the default.
+- If `Allowlist` is selected and the list is empty, nothing can be captured/spawned.
 
-## Capture settings
-~~~json
+**Capture Settings**
+```json
 "Capture": {
   "ClearsOwner": true,
   "RequireTamed": true,
@@ -59,17 +56,10 @@ Notes:
   "CooldownMs": 0,
   "MaxDistance": 0.0
 }
-~~~
-Defaults (if omitted):
-- ClearsOwner: **true**
-- RequireTamed: **true**
-- OwnerRestricted: **true**
-- RequireOwner: **unset** (uses global default behavior)
-- ParticleSystem / SoundEvent: **none**
-- CooldownMs / MaxDistance: **0** (no extra cooldown/limit)
+```
 
-## Spawn settings
-~~~json
+**Spawn Settings**
+```json
 "Spawn": {
   "AssignsOwner": true,
   "OwnerRestricted": true,
@@ -79,60 +69,44 @@ Defaults (if omitted):
   "CooldownMs": 0,
   "MaxDistance": 0.0
 }
-~~~
-Defaults (if omitted):
-- AssignsOwner: **true**
-- OwnerRestricted: **true**
-- RequireOwner: **unset** (uses global default behavior)
-- ParticleSystem / SoundEvent: **none**
-- CooldownMs / MaxDistance: **0**
+```
 
-## Icon overrides
-### Default icon override
-~~~json
+**Icon Overrides**
+Default icon override:
+```json
 "IconDefault": "Icons/ItemsGenerated/Egg_Spawner_Cat.png"
-~~~
+```
 
-### Attachment-based overrides
-~~~json
+Attachment-based overrides:
+```json
 "IconOverrides": [
   {
     "Attachments": { "Coat": "Missy" },
     "Icon": "Icons/ItemsGenerated/Egg_Spawner_Cat_Missy.png"
-  },
-  {
-    "Attachments": { "Coat": "Nyxie" },
-    "Icon": "Icons/ItemsGenerated/Egg_Spawner_Cat_Nyxie.png"
   }
 ]
-~~~
+```
 
-### Role-scoped overrides
-~~~json
+Role-scoped overrides:
+```json
 "IconOverridesByRole": {
   "Cat_Pet": [
     {
       "Attachments": { "Coat": "Missy" },
       "Icon": "Icons/ItemsGenerated/Egg_Spawner_Cat_Missy.png"
     }
-  ],
-  "Cat": [
-    {
-      "Attachments": { "Coat": "Nyxie" },
-      "Icon": "Icons/ItemsGenerated/Egg_Spawner_Cat_Nyxie.png"
-    }
   ]
 }
-~~~
+```
 
-## Spawner-only capture/spawn
-If you use the **TameworkSpawn** interaction on the spawner item, capture/spawn can work without any
-interaction instructions in the NPC role template. Capture gating is controlled entirely by the spawner
+**Spawner-only Capture/Spawn**
+If you use the `TameworkSpawn` interaction on the spawner item, capture/spawn can work without any
+interaction instructions in the NPC role template. Capture gating is controlled by the spawner
 config asset (tamed/owner/allowed roles, effects, cooldowns, etc.).
 
-## Reloading
+**Reloading**
 After editing spawner configs, run:
-~~~
+```
 /tw reloadconfig
-~~~
+```
 This reloads spawner config assets from disk.

@@ -1,127 +1,80 @@
 # Quick-Start
 
-This guide gets a tameable NPC working quickly using the included **Simple** template and the new plugin systems.
+This guide gets a tameable NPC working quickly using the optimized interaction pipeline.
 
-## 1) Add the dependency
-In your mod manifest.json, add a dependency on Tamework and ensure the mod can load assets:
-
-~~~json
+**Step 1: Add the dependency**
+In your mod `manifest.json`, add a dependency on Tamework and ensure the mod can load assets:
+```json
 "Dependencies": {
-  "Alechilles:Alec's Tamework!": "1.1.1"
+  "Alechilles:Alec's Tamework!": "1.2.0"
 },
 "IncludesAssetPack": true
-~~~
+```
 
-## 2) Create a new template (minimal)
-Copy and customize:
-- Server/NPC/Roles/_Core/Templates/Template_Tamework_Example_Simple.json
+**Step 2: Copy a template**
+Use one of these:
+- `Server/NPC/Roles/_Core/Templates/Template_Tamework_Example_Simple.json` (minimal)
+- `Server/NPC/Roles/_Core/Templates/Template_Tamework_Interact_Test.json` (interaction testbed)
 
-This template already wires the new capture actions, owner checks, and tamed flag with the core behavior components.
+**Step 3: Create a role**
+Copy one of these:
+- `Server/NPC/Roles/Creature/Mammal/Mob_Tamework_Example_Simple.json`
+- `Server/NPC/Roles/Creature/Mammal/Mob_Tamework_Interact_Test.json`
 
-If you customize the tame/feeding interaction, keep **TameworkSetOwner** and **TameworkSetTamed** so ownership and the tamed flag persist.
+Update appearance, name, and any behavior parameters. Set these role params if you use the optimized interactions.
+Defaults are defined in `TwGlobalConfig`:
+`LovedItems`, `IsHarvestable`, `IsMountable`, `HarvestInteractionContext`.
+Optional: `InteractionConfigId` (or your custom `InteractionConfigParam`) to force a specific config.
 
-## 3) Create a new NPC role
-Copy and customize:
-- Server/NPC/Roles/Creature/Mammal/Mob_Tamework_Example_Simple.json
+**Step 4: Create a TwInteractionConfig**
+Create a new asset in:
+`<ModRoot>/Server/Tamework/Interactions/`
+The file name is the config id.
 
-At minimum, modify:
-- Appearance
-- NameTranslationKey
-- SpawnerEmptyItemID (the empty spawner item IDs)
-- FoodItemIDs (if you want feeding)
-
-## 4) Create a spawner item
-Copy and customize:
-- Server/Item/Items/EggSpawner/Spawner_Tamework_Example.json
-
-The filled state uses the **TameworkSpawn** interaction. This spawns whatever the plugin captured into the item.
-Captured attachments are preserved automatically (no extra config required).
-
-**Spawner-only capture:**
-If you do not want capture logic in the NPC template, you can use **TameworkSpawn** on the spawner item alone.
-When the item is empty, Tamework will attempt capture on click; when filled, it will spawn.
-All capture gating is driven by the spawner config asset (require tamed/owner, allowed roles, effects, etc.).
-
-## 5) Add your spawner config asset
-Create a SpawnerConfig asset in your mod:
-~~~
-<ModRoot>/Server/Tamework/Items/Spawners/<YourSpawnerId>.json
-~~~
-
-At minimum:
-~~~json
+Example:
+```json
 {
-  "Id": "Your_Empty_Spawner",
-  "FilledItemId": "*Your_Spawner_State_Filled",
-  "AllowedRoles": {
-    "Mode": "Allowlist",
-    "Allowlist": ["YourNPC_RoleId"]
-  },
-  "Capture": {
-    "ClearsOwner": true,
-    "RequireTamed": true,
-    "OwnerRestricted": true
-  },
-  "Spawn": {
-    "AssignsOwner": true,
-    "OwnerRestricted": true
-  }
+  "RoleIds": ["YourMobRoleId"],
+  "Interactions": [
+    { "Type": "Tame" },
+    { "Type": "ModeCycle" }
+  ]
 }
-~~~
+```
 
-Optional capture/spawn effects (disabled by default):
-~~~json
-"Capture": {
-  "ParticleSystem": "Poof_Small",
-  "SoundEvent": "Your_SFX_Event"
-},
-"Spawn": {
-  "ParticleSystem": "Poof_Small",
-  "SoundEvent": "Your_SFX_Event"
+**Step 4.5: Optional global config override**
+If you want to rename role params or change owner damage filtering, add a `TwGlobalConfig` asset under:
+`<ModRoot>/Server/Tamework/Global/`
+
+**Step 5: Wire the interaction instruction**
+Ensure your template uses `TameworkInteract`:
+
+```json
+"InteractionInstruction": {
+  "Actions": [
+    {
+      "Type": "LockOnInteractionTarget",
+      "TargetSlot": { "Compute": "MasterTargetSlot" }
+    },
+    { "Type": "TameworkInteract" }
+  ]
 }
-~~~
+```
 
-After editing assets, run:
-~~~
+If you want to override config selection or role params, pass optional fields on the action:
+`ConfigId`, `LovedItems`, `IsMountable`, `IsHarvestable`, `HarvestInteractionContext`.
+
+**Step 6: Optional spawner capture/spawn**
+Add the `TameworkSpawn` interaction to a spawner item and create a `TwSpawnerConfig`.
+See [Spawner Config (Assets)](Item-Config).
+After editing spawner configs, run:
+```
 /tw reloadconfig
-~~~
+```
 
-## 5.5) Server settings (optional)
-Tamework writes a **single settings file for the framework** (not per-mod).
-
-Dedicated server:
-~~~
-<ServerRoot>/mods/Alec's Tamework!/tamework-settings.json
-~~~
-
-Local/singleplayer:
-~~~
-<UserData>/Saves/<World>/mods/Alec's Tamework!/tamework-settings.json
-~~~
-
-Optional server override (dedicated server only; takes precedence if present):
-~~~
-<ServerRoot>/Tamework/tamework-settings.json
-~~~
-
-Current options:
-- BlockOwnerDamage (default **true**): prevents a pet's owner from damaging it.
-- BlockAllPlayerDamageIfOwned (default **false**): blocks any player damage if the pet has an owner.
-- InvulnerableIfOwned (default **false**): blocks all damage sources if the pet has an owner.
-
-## 6) Add translations
-Add to your Server/Languages/en-US/server.lang:
-~~~
+**Step 7: Add translations**
+Add translations to `Server/Languages/en-US/server.lang`:
+```
 npcRoles.YourMob.name=Your Mob Name
 items.YourSpawner.name=Your Spawner Name
-~~~
-
-## 7) Spawn and test
-Use the spawner item to capture and spawn your NPC in-game.
-
----
-
-If you want the full configuration reference, jump to **Actions-and-Sensors**, **Spawner Config (Assets)**, **Components**, and **Templates**.
-
-## CurseForge dependency setup (when uploading your mod)
-At the end of your file list, click **Add related project**, choose **Alec's Tamework!** for **Project Name**, and set **Dependency Type** to **Required Dependency** so CurseForge downloads Tamework automatically with your mod.
+```

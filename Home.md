@@ -1,68 +1,56 @@
 # Alec's Tamework! Wiki
 
-Welcome to **Alec's Tamework!** — a modular framework for taming, ownership, capture/spawn, and pet behaviors for NPCs.
+Alec's Tamework! is a modular framework for tameable NPCs.
 
-Ownership and tamed state are stored directly on NPCs via Tamework components and persist across reloads.
-Captured attachments are stored on the spawner item and restored on spawn, so randomized variants persist through capture and re-spawn.
+- Taming + ownership (persisted components)
+- Optimized interactions via `TwInteractionConfig` + `TameworkInteract`
+- Spawner capture/spawn via `TwSpawnerConfig` + `TameworkSpawn`
+- NPC instruction bridges via `TriggerNpcHook` + `TameworkHook`
 
-## Getting Started
-- Start here: [Quick-Start](https://github.com/Alechilles/AlecsTamework/wiki/Quick-Start)
-- New systems overview: [Actions-and-Sensors](https://github.com/Alechilles/AlecsTamework/wiki/Actions-and-Sensors) and [Spawner Config (Assets)](https://github.com/Alechilles/AlecsTamework/wiki/Item-Config) (includes per-variation icon overrides)
-- Want the full reference? See [Components](https://github.com/Alechilles/AlecsTamework/wiki/Components) and [Templates](https://github.com/Alechilles/AlecsTamework/wiki/Templates)
+**Getting Started**
+- [Quick-Start](Quick-Start)
+- [Interactions and Items](Interactions-and-Items)
+- [Spawner Config (Assets)](Item-Config)
+- [Actions and Sensors](Actions-and-Sensors)
+- [Components](Components)
+- [Templates](Templates)
+- [Hooks and Bridges](Hooks-and-Bridges)
+- [Troubleshooting](Troubleshooting)
 
-## Commands
-- /tw getowner prints the owner name + UUID (when available).
-- /tw setowner sets the owner name + UUID to the current player.
-- /tw setowner <UUID> sets the owner UUID to the specified UUID.
-- /tw gettamed prints the current tamed status for the targeted NPC.
-- /tw settamed toggles the tamed flag on the targeted NPC.
-- /tw reloadconfig reloads spawner config assets from disk.
+**Commands**
+- `/tw getowner` prints the owner name + UUID (when available).
+- `/tw setowner` sets the owner name + UUID to the current player.
+- `/tw setowner <UUID>` sets the owner UUID to the specified UUID.
+- `/tw gettamed` prints the current tamed status for the targeted NPC.
+- `/tw getalarm [AlarmName] [NpcUuid]` prints alarm status + remaining time (uses target NPC if no UUID provided). Defaults to `TwGlobalConfig.HarvestAlarmName` (default `Harvest_Ready`) when no alarm name is supplied.
+- `/tw settamed` toggles the tamed flag on the targeted NPC.
+- `/tw reloadconfig` reloads spawner config assets from disk.
 
-## Server Settings
-Tamework auto-creates a **single settings file for the framework** (not per-mod):
+**Global Config**
+Global defaults live in `TwGlobalConfig` assets:
+`<ModRoot>/Server/Tamework/Global/*.json`
 
-Dedicated server:
-~~~
-<ServerRoot>/mods/Alec's Tamework!/tamework-settings.json
-~~~
+Controls:
+- BlockOwnerDamage (default true)
+- BlockAllPlayerDamageIfOwned (default false)
+- InvulnerableIfOwned (default false)
+- InteractionConfigParam (default InteractionConfigId)
+- LovedItemsParam (default LovedItems)
+- IsHarvestableParam (default IsHarvestable)
+- IsMountableParam (default IsMountable)
+- HarvestContextParam (default HarvestInteractionContext)
+- HarvestAlarmName (default Harvest_Ready)
+- InteractionCooldownAlarmPrefix (default TameworkInteract_Cooldown)
 
-Local/singleplayer:
-~~~
-<UserData>/Saves/<World>/mods/Alec's Tamework!/tamework-settings.json
-~~~
+Missing or blank fields will log a warning on startup.
 
-Optional server override (dedicated server only; takes precedence if present):
-~~~
-<ServerRoot>/Tamework/tamework-settings.json
-~~~
+Selection: the enabled TwGlobalConfig asset with the highest `Priority` wins. If priorities tie, the lowest asset id (case-insensitive) is selected.
 
-- BlockOwnerDamage (default **true**): blocks pet damage from its owner.
-- BlockAllPlayerDamageIfOwned (default **false**): blocks any player damage if the pet has an owner.
-- InvulnerableIfOwned (default **false**): blocks all damage sources if the pet has an owner.
-
-## Spawner Config Assets
-Spawner behavior is defined by **SpawnerConfig** assets stored at:
-~~~
-<ModRoot>/Server/Tamework/Items/Spawners/*.json
-~~~
-These are standard assets (no per-world overrides are auto-created). If you need to override another mod's
-spawner settings, use a patch/override mod or a Hytalor patch.
-
-## Pages
-- [Home](https://github.com/Alechilles/AlecsTamework/wiki)
-- [Quick-Start](https://github.com/Alechilles/AlecsTamework/wiki/Quick-Start)
-- [Components](https://github.com/Alechilles/AlecsTamework/wiki/Components)
-- [Templates](https://github.com/Alechilles/AlecsTamework/wiki/Templates)
-- [Interactions-and-Items](https://github.com/Alechilles/AlecsTamework/wiki/Interactions-and-Items)
-- [Actions-and-Sensors](https://github.com/Alechilles/AlecsTamework/wiki/Actions-and-Sensors)
-- [Spawner Config (Assets)](https://github.com/Alechilles/AlecsTamework/wiki/Item-Config)
-- [Plugin-Plan](https://github.com/Alechilles/AlecsTamework/wiki/Plugin-Plan)
-- [Troubleshooting](https://github.com/Alechilles/AlecsTamework/wiki/Troubleshooting)
-
-## Examples Included
+**Examples Included**
 - Template_Tamework_Example + Mob_Tamework_Example
 - Template_Tamework_Example_Simple + Mob_Tamework_Example_Simple
 - Template_Tamework_Example_Hytalor + Mob_Tamework_Example_Hytalor (Hytalor patch example)
-- Spawner_Tamework_Example
+- Template_Tamework_Interact_Test + Mob_Tamework_Interact_Test
+- Spawner_Tamework_Example (TwSpawnerConfig)
 
-These are meant to be copied and customized for your own mobs, or used as a reference to add the components and new capture/spawn systems to your pre-existing mobs.
+

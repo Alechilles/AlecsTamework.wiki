@@ -1,51 +1,45 @@
 # Troubleshooting
 
-## Spawner config asset not loading
-Make sure you created a SpawnerConfig asset at:
-~~~
-<ModRoot>/Server/Tamework/Items/Spawners/<YourSpawnerId>.json
-~~~
+**No interactions matched**
+- Ensure the NPC has a `TwInteractionConfig` with matching `RoleIds` or set the role param named by `TwGlobalConfig.InteractionConfigParam` (default `InteractionConfigId`).
+- Ensure the config and specific interaction entry are `Enabled`.
+- Check the order of `Interactions` (first match wins).
+- Verify requirements like `LovedItems`, `IsHarvestable`, the harvest alarm, and `HarvestInteractionContext` (names defined by `TwGlobalConfig`).
 
-Common issues:
-- Asset Id does not match the **empty spawner item ID**
-- Wrong filename or folder casing
-- JSON syntax errors
-- After editing assets, run /tw reloadconfig
+**Interactions never fire**
+- Confirm `TameworkInteract` is present in `InteractionInstruction`.
+- Ensure `LockOnInteractionTarget` is used if your interactions need player context.
+- `TwInteractionConfig` assets are managed by the asset registry and do not use `/tw reloadconfig`.
 
-## Capture actions do nothing
-- Ensure the empty spawner item is listed in SpawnerEmptyItemID on the NPC variant.
-- Ensure there is a SpawnerConfig asset whose Id matches the empty spawner item.
-- Confirm AllowedRoles permits the NPC role.
-- Check Capture.RequireTamed and owner restrictions.
+**Harvest always works or always fails**
+- Ensure the template sets and resets the `TwGlobalConfig.HarvestAlarmName` alarm (default `Harvest_Ready`) when `$Harvest` runs.
+- Ensure `IsHarvestable` and `HarvestInteractionContext` role params are set (or your custom param names).
+- The basic `HarvestInteractionContext` toggle allows blank context; the custom `InteractionContext` requirement does not.
 
-## Spawn does nothing
-- The spawner item must be in its **filled** state (captured metadata present).
-- FilledItemId must point to the filled state item.
-- Check Spawn.OwnerRestricted / Spawn.RequireOwner if you are testing with a non-owner.
+**ModeCycle does nothing**
+- Ensure the role actually has the target states. Missing states are skipped.
+- If you rely on the default cycle, the role must include Hold, Idle, and Defend.
 
-## NPC builder error: Parameters section invalid
-You cannot put comments or non-parameter objects inside Parameters. Only parameter objects are allowed.
+**Mount or Breeding not working**
+- `Mount` and `StartBreeding` are reserved but not implemented yet.
 
-## Parameter ... not computable (yet)
-Some root fields do not allow Compute:
-- ApplySeparation and Separation* values
-Set these as literal values on the template root, not as parameters.
+**Spawner config asset not loading**
+- Ensure you created a `TwSpawnerConfig` asset at `<ModRoot>/Server/Tamework/Items/Spawners/<EmptySpawnerItemId>.json`.
+- Check `EmptyItemId`, `AllowedRoles`, and JSON syntax.
+- After editing assets, run `/tw reloadconfig`.
 
-## Item does not exist
-Make sure your mod has:
-- "IncludesAssetPack": true in manifest.json
-- Correct item IDs in your NPC Modify block
+**Spawn does nothing**
+- The spawner item must be in its filled state (captured metadata present).
+- `FilledItemId` must point to the filled state item.
+- Check `Spawn.OwnerRestricted` and `Spawn.RequireOwner` if testing with a non-owner.
 
-## NPC slides instead of walking
-Usually a motion controller issue or a looping status animation:
-- Ensure MotionControllerList includes Gravity/Jump/etc (see Example template)
-- Clear Status animations when leaving Hold/Sleep if needed
+**Global config warnings**
+- If `TwGlobalConfig` is missing required fields, the server logs a warning listing which fields are blank.
 
-## NPC attacks player in Defend
-Check attitudes:
-- Set DefaultPlayerAttitude to Neutral or Friendly
-- Ensure your AttitudeGroup is configured appropriately
+**Useful log messages**
+- "TameworkInteract: no config resolved or config disabled" -> role id mismatch or disabled config.
+- "TameworkInteract: no interactions matched" -> requirements did not pass (log includes summary).
+- "Mount preset effect not yet implemented" or "StartBreeding effect not yet implemented" -> feature stub.
 
-## Icon override not applying
-Confirm IconDefault exists and IconOverrides attachment keys match the captured attachment map exactly.
-For role-scoped overrides, confirm IconOverridesByRole uses the correct role ID key.
+
+

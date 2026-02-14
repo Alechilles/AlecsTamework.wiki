@@ -1,64 +1,22 @@
 # Actions and Sensors
 
-This page lists the plugin-provided **actions** and **sensors** you can use in NPC templates.
+This page lists the plugin-provided actions and sensors you can use in NPC templates.
 
-## Actions
+**Actions**
+- `TameworkInteract`: runs the optimized interaction pipeline driven by `TwInteractionConfig`. Optional fields: `ConfigId`, `LovedItems`, `IsMountable`, `IsHarvestable`, `HarvestInteractionContext`. Defaults are defined by `TwGlobalConfig`.
+- `TameworkSetOwner`: sets the NPC owner to the interacting player.
+- `TameworkSetTamed`: sets the NPC tamed flag.
+- `TameworkCaptureOwner`: captures a tamed NPC if the interacting player is the owner. Requires an empty spawner item in hand. (Legacy flow.)
+- `TameworkCaptureStranger`: attempts to capture a tamed NPC owned by someone else and sends a warning. (Legacy flow.)
+- `TameworkCaptureWild`: captures a wild NPC (no owner). Requires an empty spawner item in hand. (Legacy flow.)
+- `TameworkDenyCaptureUntamed`: blocks capture if the NPC is not tamed and shows a warning. Optional `FoodItemIDs`.
+- `TameworkDenyInteract`: sends a non-owner interaction warning in chat.
 
-### TameworkCaptureOwner
-Captures a tamed NPC if the interacting player is the owner. Requires an empty spawner item in hand.
+**Sensors**
+- `TameworkIsOwner`: true when the interacting player is the owner.
+- `TameworkHasOwner`: true when the NPC has an owner.
+- `TameworkIsTamed`: true when the NPC's tamed flag is set.
+- `TameworkHook`: true when a hook matching `HookId` is present. Optional `Consume` clears the hook after a match. Provides parameters `HookId`, `HookPlayerId`, `HookPlayerName`, `HookHeldItemId`, `HookTimestampMs`.
 
-### TameworkCaptureStranger
-Attempts to capture a tamed NPC owned by someone else. The capture is blocked and a chat warning is sent.
-
-### TameworkCaptureWild
-Captures a wild NPC (no owner). Requires an empty spawner item in hand.
-
-### TameworkSetOwner
-Sets the NPC owner to the interacting player. Typically used on the tame/feeding interaction.
-
-### TameworkDenyInteract
-Sends a non-owner interaction warning in chat. Use this to block interaction feedback without capture.
-
-
-### TameworkDenyCaptureUntamed
-Blocks capture if the NPC is not tamed and shows a warning. Optional food list:
-```json
-{
-  "Type": "TameworkDenyCaptureUntamed",
-  "FoodItemIDs": { "Compute": "FoodItemIDs" }
-}
-```
-If `FoodItemIDs` is omitted, the message is the default untamed warning.
-
-### TameworkSetTamed
-Sets the tamed flag on the NPC. Default is **false**.
-
-Config options:
-```json
-{
-  "Type": "TameworkSetTamed",
-  "Value": true
-}
-```
-
----
-
-## Sensors
-
-### TameworkIsOwner
-True when the interacting player is the owner.
-
-### TameworkHasOwner
-True when the NPC has an owner.
-
-### TameworkIsTamed
-True when the NPC's tamed flag is set.
-
----
-
-## Commands
-- `/tw getowner` prints the owner name + UUID (when available).
-- `/tw setowner` sets the owner name + UUID to the current player
-- `/tw setowner <UUID>` sets the owner UUID to the specified UUID.
-- `/tw gettamed` prints the current tamed status for the targeted NPC.
-- `/tw settamed` toggles the tamed flag on the targeted NPC.
+**Item Interactions**
+- `TameworkSpawn`: item interaction used by spawner items to capture/spawn. See [Spawner Config (Assets)](Item-Config).
