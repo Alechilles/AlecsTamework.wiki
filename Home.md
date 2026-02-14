@@ -25,6 +25,7 @@ Alec's Tamework! is a modular framework for tameable NPCs.
 - `/tw getalarm [AlarmName] [NpcUuid]` prints alarm status + remaining time (uses target NPC if no UUID provided). Defaults to `TwGlobalConfig.HarvestAlarmName` (default `Harvest_Ready`) when no alarm name is supplied.
 - `/tw settamed` toggles the tamed flag on the targeted NPC.
 - `/tw reloadconfig` reloads spawner config assets from disk.
+- `/tw debughook [on|off]` toggles hook debug logging (or explicitly enables/disables it).
 
 **Global Config**
 Global defaults live in `TwGlobalConfig` assets:

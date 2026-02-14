@@ -37,9 +37,7 @@ Hooks let `TwInteractionConfig` trigger full NPC instruction chains without chan
 **Handling the Hook (Template)**
 ```json
 {
-  "Sensors": [
-    { "Type": "TameworkHook", "HookId": "FeedHook", "Consume": true }
-  ],
+  "Sensor": { "Type": "TameworkHook", "HookId": "FeedHook", "Consume": true },
   "Actions": [
     { "Type": "TameworkSetTamed", "Value": true }
   ]
@@ -47,6 +45,7 @@ Hooks let `TwInteractionConfig` trigger full NPC instruction chains without chan
 ```
 
 **Notes**
+- NPC instructions use Sensor (singular). Sensors is not a valid instruction field and will behave as always-match.
 - Only one hook is stored per NPC; triggering a new hook overwrites the previous one.
 - Use `PlayerOnly` on the effect and `Consume` on the effect or sensor to control behavior.
 
