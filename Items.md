@@ -2,9 +2,6 @@
 
 Tamework's item system is centered around **spawner items** and `TwSpawnerConfig` assets. These assets control capture/spawn rules, owner restrictions, effects, cooldowns, distance limits, and icon overrides.
 
-## Getting Started
-Spawner setup is optional, but recommended if you want capture/spawn items. See Step 7 in [Quick-Start](Quick-Start).
-
 
 ## How It Works
 - You define an item (empty spawner) in your item assets.
