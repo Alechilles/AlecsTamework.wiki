@@ -7,13 +7,27 @@ Alec's Tamework! is a modular framework for tameable NPCs.
 - Spawner capture/spawn via `TwSpawnerConfig` + `TameworkSpawn`
 - NPC instruction bridges via `TriggerNpcHook` + `TameworkHook`
 
-**Getting Started**
+**Start Here (Recommended Flow)**
+1. [Quick-Start](Quick-Start)
+2. [Templates](Templates)
+3. [Components](Components)
+4. [Actions and Sensors](Actions-and-Sensors)
+5. Choose an interaction path:
+   - [Interactions (Optimized System)](Interactions-Optimized)
+   - [Interactions (Vanilla Flow)](Interactions-Vanilla)
+6. [Items](Items)
+7. [Hooks and Bridges](Hooks-and-Bridges)
+8. [Troubleshooting](Troubleshooting)
+
+**Core Pages**
 - [Quick-Start](Quick-Start)
-- [Interactions and Items](Interactions-and-Items)
-- [Spawner Config (Assets)](Item-Config)
+- [Templates](Templates)
 - [Actions and Sensors](Actions-and-Sensors)
 - [Components](Components)
-- [Templates](Templates)
+- [Interactions (Optimized System)](Interactions-Optimized)
+- [Interactions (Vanilla Flow)](Interactions-Vanilla)
+- [Items](Items)
+- [Spawner Config (Assets)](Item-Config)
 - [Hooks and Bridges](Hooks-and-Bridges)
 - [Troubleshooting](Troubleshooting)
 
@@ -48,10 +62,12 @@ Missing or blank fields will log a warning on startup.
 Selection: the enabled TwGlobalConfig asset with the highest `Priority` wins. If priorities tie, the lowest asset id (case-insensitive) is selected.
 
 **Examples Included**
-- Template_Tamework_Example + Mob_Tamework_Example
-- Template_Tamework_Example_Simple + Mob_Tamework_Example_Simple
+- Template_Tamework_Example + Mob_Tamework_Example (interaction system)
+- Template_Tamework_Example_Simple + Mob_Tamework_Example_Simple (interaction system)
+- Template_Tamework_Example_Vanilla + Mob_Tamework_Example_Vanilla (vanilla interaction flow)
+- Template_Tamework_Example_Simple_Vanilla + Mob_Tamework_Example_Simple_Vanilla (vanilla interaction flow)
 - Template_Tamework_Example_Hytalor + Mob_Tamework_Example_Hytalor (Hytalor patch example)
 - Template_Tamework_Interact_Test + Mob_Tamework_Interact_Test
 - Spawner_Tamework_Example (TwSpawnerConfig)
 
-
+The vanilla interaction flow is fully supported and is a great choice when you want more granular control over instruction chains. The optimized interaction system is optional.

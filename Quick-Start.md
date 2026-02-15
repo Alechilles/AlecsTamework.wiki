@@ -1,35 +1,43 @@
 # Quick-Start
 
-This guide gets a tameable NPC working quickly using the optimized interaction pipeline.
+This guide walks from zero to full Tamework integration. If you only need interactions, you can stop after Step 5.
 
-**Step 1: Add the dependency**
-In your mod `manifest.json`, add a dependency on Tamework and ensure the mod can load assets:
+## Step 1: Install and load assets
+Add the dependency in your mod `manifest.json` and ensure the Tamework asset pack is available.
+
 ```json
 "Dependencies": {
-  "Alechilles:Alec's Tamework!": "1.2.0"
+  "Alechilles:Alec's Tamework!": "2.0.0"
 },
 "IncludesAssetPack": true
 ```
 
-**Step 2: Copy a template**
-Use one of these:
-- `Server/NPC/Roles/_Core/Templates/Template_Tamework_Example_Simple.json` (minimal)
-- `Server/NPC/Roles/_Core/Templates/Template_Tamework_Interact_Test.json` (interaction testbed)
+If your mod references Tamework assets (UI, particles, models, sounds), make sure the Tamework assets zip is present and loaded.
 
-**Step 3: Create a role**
-Copy one of these:
-- `Server/NPC/Roles/Creature/Mammal/Mob_Tamework_Example_Simple.json`
-- `Server/NPC/Roles/Creature/Mammal/Mob_Tamework_Interact_Test.json`
+## Step 2: Choose your interaction path
+- **Optimized system**: `TameworkInteract` + `TwInteractionConfig` (recommended for simplicity).
+- **Vanilla flow**: manual instruction chains for full control.
 
-Update appearance, name, and any behavior parameters. Set these role params if you use the optimized interactions.
-Defaults are defined in `TwGlobalConfig`:
-`LovedItems`, `IsHarvestable`, `IsMountable`, `HarvestInteractionContext`.
-Optional: `InteractionConfigId` (or your custom `InteractionConfigParam`) to force a specific config.
+You can mix and match across different NPCs.
 
-**Step 4: Create a TwInteractionConfig**
+## Step 3: Copy a template
+Pick one:
+- **Optimized**: `Template_Tamework_Example_Simple` or `Template_Tamework_Example`
+- **Vanilla**: `Template_Tamework_Example_Simple_Vanilla` or `Template_Tamework_Example_Vanilla`
+- **Testbed**: `Template_Tamework_Interact_Test`
+
+## Step 4: Create a role
+Copy a role and point it to your template:
+- `Mob_Tamework_Example_Simple`
+- `Mob_Tamework_Example`
+- `Mob_Tamework_Example_Simple_Vanilla`
+- `Mob_Tamework_Example_Vanilla`
+
+Update appearance, name, and any behavior parameters.
+
+## Step 5: (Optimized only) Create a TwInteractionConfig
 Create a new asset in:
 `<ModRoot>/Server/Tamework/Interactions/`
-The file name is the config id.
 
 Example:
 ```json
@@ -42,12 +50,11 @@ Example:
 }
 ```
 
-**Step 4.5: Optional global config override**
-If you want to rename role params or change owner damage filtering, add a `TwGlobalConfig` asset under:
+If you want to rename role params or change defaults, add a `TwGlobalConfig` asset under:
 `<ModRoot>/Server/Tamework/Global/`
 
-**Step 5: Wire the interaction instruction**
-Ensure your template uses `TameworkInteract`:
+## Step 6: Wire the interaction instruction
+For optimized flow, your template should include:
 
 ```json
 "InteractionInstruction": {
@@ -61,20 +68,26 @@ Ensure your template uses `TameworkInteract`:
 }
 ```
 
-If you want to override config selection or role params, pass optional fields on the action:
-`ConfigId`, `LovedItems`, `IsMountable`, `IsHarvestable`, `HarvestInteractionContext`.
+For vanilla flow, use manual instruction chains (see [Interactions (Vanilla Flow)](Interactions-Vanilla)).
 
-**Step 6: Optional spawner capture/spawn**
-Add the `TameworkSpawn` interaction to a spawner item and create a `TwSpawnerConfig`.
-See [Spawner Config (Assets)](Item-Config).
+## Step 7: Spawner capture/spawn (optional)
+1. Add the `TameworkSpawn` interaction to your spawner item.
+2. Create a `TwSpawnerConfig` under:
+   `<ModRoot>/Server/Tamework/Items/Spawners/`
+
+See [Items](Items) and [Spawner Config (Assets)](Item-Config).
 After editing spawner configs, run:
 ```
 /tw reloadconfig
 ```
 
-**Step 7: Add translations**
+## Step 8: Add translations
 Add translations to `Server/Languages/en-US/server.lang`:
 ```
 npcRoles.YourMob.name=Your Mob Name
 items.YourSpawner.name=Your Spawner Name
 ```
+
+## Step 9: Hooks (optional)
+If you need instruction-bridge behavior, use `TriggerNpcHook` + `TameworkHook`.
+See [Hooks and Bridges](Hooks-and-Bridges).
