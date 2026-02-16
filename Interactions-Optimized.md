@@ -33,6 +33,27 @@ Use `/tw getalarm` to inspect them.
 Contextual interactions (Harvest with interaction context or InteractionContext requirements) will block fall-through
 if their cooldown or harvest alarm is not ready.
 
+## Prompts (optional)
+If you include the `TameworkInteractPrompt` action in your role instructions, Tamework will show a
+prompt for the first matching interaction entry.
+
+Each entry can override prompt behavior with:
+- `PromptHint` (translation key string, e.g. `server.interactionHints.feed`)
+- `ShowPrompt` (boolean; hide prompts for entries that should never show UI)
+
+Default prompt keys (used when `PromptHint` is empty):
+- `server.interactionHints.generic`
+- `server.interactionHints.tame`
+- `server.interactionHints.feed`
+- `server.interactionHints.harvest`
+- `server.interactionHints.harvestContext`
+- `server.interactionHints.mount`
+- `server.interactionHints.modeCycle`
+- `server.interactionHints.breed`
+- `server.interactionHints.custom`
+
+Define the keys in `Server/Languages/en-US/server.lang` without the `server.` prefix.
+
 ## Preset types
 Each preset supports `Enabled` (default true) and optional `CooldownSeconds`.
 
@@ -175,6 +196,7 @@ Available effects for custom interactions:
 - `ModifyStats` `{ "Stats": [ { "StatId": "...", "Amount": 5 } ] }`
 - `SetState` `{ "State": "...", "SubState": "..." }`
 - `RemoveItemsHand` `{ "Quantity": 1 }`
+- `AddItemsHand` `{ "Items": [ { "Item": "...", "Quantity": 1 } ] }`
 - `RemoveItemsInventory` `{ "Items": [ { "Item": "...", "Quantity": 1 } ] }`
 - `AddItemInventory` `{ "Items": [ { "Item": "...", "Quantity": 1 } ] }`
 - `Mount` `true`
@@ -184,6 +206,11 @@ Available effects for custom interactions:
 - `TriggerNpcHook` `{ "HookId": "...", "PlayerOnly": true, "Consume": true }`
 - `ShowFloatingText` `{ "Message": "+10 HP" }`
 - `ShowUiMessage` `{ "Message": "Mode: Defend" }`
+
+Item list resolution for inventory effects:
+- `RemoveItemsHand`, `AddItemsHand`, `RemoveItemsInventory`, and `AddItemInventory` accept `ItemsParam`.
+- `ItemsParam` supports string arrays of item ids, or a JSON array string of item ids and/or objects
+  with `Item`/`Quantity` fields (quantity defaults to 1).
 
 ## Action overrides
 `TameworkInteract` can override role params:

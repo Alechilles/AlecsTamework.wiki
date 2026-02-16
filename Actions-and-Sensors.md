@@ -4,6 +4,7 @@ This page lists the plugin-provided actions and sensors you can use in NPC templ
 
 **Actions**
 - `TameworkInteract`: runs the optimized interaction pipeline driven by `TwInteractionConfig`. Optional fields: `ConfigId`, `LovedItems`, `IsMountable`, `IsHarvestable`, `HarvestInteractionContext`. Defaults are defined by `TwGlobalConfig`.
+- `TameworkInteractPrompt`: updates the NPC interaction prompt based on the first matching interaction entry (supports `PromptHint` and `ShowPrompt`).
 - `TameworkSetOwner`: sets the NPC owner to the interacting player.
 - `TameworkSetTamed`: sets the NPC tamed flag.
 - `TameworkCaptureOwner`: captures a tamed NPC if the interacting player is the owner. Requires an empty spawner item in hand. (Legacy flow.)

@@ -68,6 +68,19 @@ For optimized flow, your template should include:
 }
 ```
 
+Optional (prompts): add a lightweight prompt updater so the first matching interaction shows a hint.
+See `Template_Tamework_Example` for the full pattern.
+
+```json
+{
+  "Continue": true,
+  "Sensor": { "Type": "Any" },
+  "Actions": [
+    { "Type": "TameworkInteractPrompt" }
+  ]
+}
+```
+
 For vanilla flow, use manual instruction chains (see [Interactions (Vanilla Flow)](Interactions-Vanilla)).
 
 ## Step 7: Spawner capture/spawn (optional)
