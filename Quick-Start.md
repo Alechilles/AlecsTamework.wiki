@@ -89,18 +89,26 @@ For vanilla flow, use manual instruction chains (see [Interactions (Vanilla Flow
    `<ModRoot>/Server/Tamework/Items/Spawners/`
 
 See [Items](Items) and [Spawner Config (Assets)](Item-Config).
-After editing spawner configs, run:
+
+## Step 8: Naming items (optional)
+1. Add the `TameworkNameNpc` interaction to your naming item.
+2. Create a `TwNameItemConfig` under:
+   `<ModRoot>/Server/Tamework/Items/Naming/`
+
+See [Naming Items](Naming-Items).
+After editing spawner or naming configs, run:
 ```
 /tw reloadconfig
 ```
 
-## Step 8: Add translations
+## Step 9: Add translations
 Add translations to `Server/Languages/en-US/server.lang`:
 ```
 npcRoles.YourMob.name=Your Mob Name
 items.YourSpawner.name=Your Spawner Name
+items.YourNameItem.name=Your Name Item Name
 ```
 
-## Step 9: Hooks (optional)
+## Step 10: Hooks (optional)
 If you need instruction-bridge behavior, use `TriggerNpcHook` + `TameworkHook`.
 See [Hooks and Bridges](Hooks-and-Bridges).

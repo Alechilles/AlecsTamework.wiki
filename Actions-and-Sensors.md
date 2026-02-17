@@ -21,3 +21,4 @@ This page lists the plugin-provided actions and sensors you can use in NPC templ
 
 **Item Interactions**
 - `TameworkSpawn`: item interaction used by spawner items to capture/spawn. See [Spawner Config (Assets)](Item-Config).
+- `TameworkNameNpc`: item interaction used by naming items to name tamed NPCs via chat input. See [Naming Items](Naming-Items).

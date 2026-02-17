@@ -1,23 +1,52 @@
 # Items
 
-Tamework's item system is centered around **spawner items** and `TwSpawnerConfig` assets. These assets control capture/spawn rules, owner restrictions, effects, cooldowns, distance limits, and icon overrides.
+Tamework's item system includes two primary item types:
+- Spawner items (`TwSpawnerConfig` + `TameworkSpawn`)
+- Naming items (`TwNameItemConfig` + `TameworkNameNpc`)
 
+## Naming Items
+Naming items let players name tamed NPCs via chat. Any item can be a naming item; just add the
+`TameworkNameNpc` item interaction and create a matching `TwNameItemConfig` for the item id.
 
-## How It Works
+**Asset Location**
+Place naming configs in your mod at:
+```
+<ModRoot>/Server/Tamework/Items/Naming/*.json
+```
+
+**Minimal Interaction**
+```json
+{
+  "Id": "Item_Naming_Tag",
+  "Interactions": {
+    "Primary": [
+      { "Type": "TameworkNameNpc" }
+    ]
+  }
+}
+```
+
+See [Naming Items](Naming-Items) for full settings.
+
+## Spawner Items
+Tamework's spawner item system is centered around `TwSpawnerConfig` assets. These assets control
+capture/spawn rules, owner restrictions, effects, cooldowns, distance limits, and icon overrides.
+
+### How It Works
 - You define an item (empty spawner) in your item assets.
 - You create a `TwSpawnerConfig` asset that targets that item via `EmptyItemId`.
 - The spawner item uses the `TameworkSpawn` item interaction to capture/spawn without requiring NPC-side interaction instructions.
 
 Spawner logic is entirely driven by the config asset, which makes it reliable even if the NPC role template doesn't include any interaction instructions.
 
-## Asset Location
+### Asset Location
 Place spawner configs in your mod at:
 ```
 <ModRoot>/Server/Tamework/Items/Spawners/*.json
 ```
 The config id is the filename, but **`EmptyItemId`** determines which empty spawner item uses the config.
 
-## Minimal Example
+### Minimal Example
 ```json
 {
   "EmptyItemId": "Spawner_Tamework_Example",
@@ -38,7 +67,7 @@ The config id is the filename, but **`EmptyItemId`** determines which empty spaw
 }
 ```
 
-## Allowed Roles
+### Allowed Roles
 Use `AllowedRoles` to control which NPC roles can be captured/spawned.
 
 ```json
@@ -52,7 +81,7 @@ Notes:
 - `Allowlist` is the default.
 - If `Allowlist` is selected and the list is empty, nothing can be captured/spawned.
 
-## Capture Settings
+### Capture Settings
 ```json
 "Capture": {
   "ClearsOwner": true,
@@ -73,7 +102,7 @@ Behavior:
 - `ParticleSystem` / `SoundEvent`: cosmetic feedback when capture succeeds.
 - `CooldownMs` / `MaxDistance`: throttle spam and enforce proximity.
 
-## Spawn Settings
+### Spawn Settings
 ```json
 "Spawn": {
   "AssignsOwner": true,
@@ -92,7 +121,7 @@ Behavior:
 - `ParticleSystem` / `SoundEvent`: cosmetic feedback on spawn.
 - `CooldownMs` / `MaxDistance`: throttle spam and enforce proximity.
 
-## Icon Overrides
+### Icon Overrides
 You can customize the spawner icon based on attachments or role.
 
 Default icon override:
@@ -122,17 +151,18 @@ Role-scoped overrides:
 }
 ```
 
-## Spawner-Only Capture/Spawn
+### Spawner-Only Capture/Spawn
 If you use the `TameworkSpawn` interaction on the spawner item, capture/spawn can work **without any interaction instructions** in the NPC role template. Capture gating is controlled by the spawner config asset (tamed/owner/allowed roles, effects, cooldowns, etc.).
 
-## Reloading
-After editing spawner configs, run:
+### Reloading
+After editing spawner or naming configs, run:
 ```
 /tw reloadconfig
 ```
-This reloads spawner config assets from disk.
+This reloads spawner + naming item configs from disk.
 
-## Related Pages
+### Related Pages
 - [Spawner Config (Assets)](Item-Config)
+- [Naming Items](Naming-Items)
 - [Interactions (Optimized System)](Interactions-Optimized)
 - [Interactions (Vanilla Flow)](Interactions-Vanilla)

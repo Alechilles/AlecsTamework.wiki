@@ -105,8 +105,12 @@ interaction instructions in the NPC role template. Capture gating is controlled 
 config asset (tamed/owner/allowed roles, effects, cooldowns, etc.).
 
 **Reloading**
-After editing spawner configs, run:
+After editing spawner or naming configs, run:
 ```
 /tw reloadconfig
 ```
-This reloads spawner config assets from disk.
+This reloads spawner + naming item config assets from disk.
+
+**Related Pages**
+- [Items](Items)
+- [Naming Items](Naming-Items)
