@@ -6,6 +6,7 @@ Tamework includes both ECS components and JSON instruction components.
 - `TameworkOwnerComponent`: stores owner UUID + owner name.
 - `TameworkTamedComponent`: stores the tamed flag.
 - `TameworkHookComponent`: stores the latest hook signal for NPC instruction bridges.
+- `TameworkNpcNameComponent`: stores custom NPC name metadata (name, owner id, timestamp). Names are re-applied on load and preserved by spawner capture.
 
 **JSON Instruction Components**
 - `Component_Tamework_Instruction_Follow_Advanced`: advanced follow behavior with line-of-sight and strafing.

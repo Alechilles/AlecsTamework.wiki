@@ -71,6 +71,8 @@ Notes:
 }
 ```
 
+Captured Tamework NPC names are stored on the spawner item and restored on spawn.
+
 **Icon Overrides**
 Default icon override:
 ```json

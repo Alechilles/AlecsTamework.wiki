@@ -63,6 +63,10 @@ When the interaction succeeds, the player is prompted to type a name in chat.
 
 The server re-validates ownership and tamed state on submission.
 
+## Persistence
+Names are stored in `TameworkNpcNameComponent` and re-applied when the NPC is loaded.
+Spawner capture preserves the Tamework name and restores it on spawn.
+
 ## Example Config
 ```json
 {

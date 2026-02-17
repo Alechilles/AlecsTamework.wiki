@@ -26,6 +26,9 @@ Place naming configs in your mod at:
 }
 ```
 
+Names are stored in `TameworkNpcNameComponent` and re-applied when the NPC is loaded.
+Spawner capture preserves the Tamework name and restores it on spawn.
+
 See [Naming Items](Naming-Items) for full settings.
 
 ## Spawner Items
