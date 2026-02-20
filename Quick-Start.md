@@ -1,30 +1,30 @@
 # Quick-Start
 
-This guide walks from zero to full Tamework integration. If you only need interactions, you can stop after Step 5.
+This guide walks from zero to full Tamework integration. If you only need interactions, you can stop after Step 6.
 
-## Step 1: Install and load assets
-Add the dependency in your mod `manifest.json` and ensure the Tamework asset pack is available.
+## Step 1: Install dependency
+Add the dependency in your mod `manifest.json`:
 
 ```json
 "Dependencies": {
-  "Alechilles:Alec's Tamework!": "2.0.0"
+  "Alechilles:Alec's Tamework!": "2.1.0"
 },
 "IncludesAssetPack": true
 ```
 
-If your mod references Tamework assets (UI, particles, models, sounds), make sure the Tamework assets zip is present and loaded.
+Tamework ships as a jar with embedded assets and enforces early asset-pack ordering at runtime.
 
-## Step 2: Choose your interaction path
-- **Optimized system**: `TameworkInteract` + `TwInteractionConfig` (recommended for simplicity).
-- **Vanilla flow**: manual instruction chains for full control.
+## Step 2: Choose interaction path
+- **Optimized**: `TameworkInteract` + `TwInteractionConfig` (recommended).
+- **Vanilla**: manual instruction chains for full control.
 
-You can mix and match across different NPCs.
+You can mix paths across different NPCs.
 
 ## Step 3: Copy a template
 Pick one:
-- **Optimized**: `Template_Tamework_Example_Simple` or `Template_Tamework_Example`
-- **Vanilla**: `Template_Tamework_Example_Simple_Vanilla` or `Template_Tamework_Example_Vanilla`
-- **Testbed**: `Template_Tamework_Interact_Test`
+- Optimized: `Template_Tamework_Example_Simple` or `Template_Tamework_Example`
+- Vanilla: `Template_Tamework_Example_Simple_Vanilla` or `Template_Tamework_Example_Vanilla`
+- Testbed: `Template_Tamework_Interact_Test`
 
 ## Step 4: Create a role
 Copy a role and point it to your template:
@@ -33,10 +33,10 @@ Copy a role and point it to your template:
 - `Mob_Tamework_Example_Simple_Vanilla`
 - `Mob_Tamework_Example_Vanilla`
 
-Update appearance, name, and any behavior parameters.
+Update visuals, display name, and role params.
 
-## Step 5: (Optimized only) Create a TwInteractionConfig
-Create a new asset in:
+## Step 5: (Optimized only) Create TwInteractionConfig
+Create an asset in:
 `<ModRoot>/Server/Tamework/Interactions/`
 
 Example:
@@ -50,11 +50,8 @@ Example:
 }
 ```
 
-If you want to rename role params or change defaults, add a `TwGlobalConfig` asset under:
-`<ModRoot>/Server/Tamework/Global/`
-
-## Step 6: Wire the interaction instruction
-For optimized flow, your template should include:
+## Step 6: Wire interaction instruction
+Optimized flow typically includes:
 
 ```json
 "InteractionInstruction": {
@@ -68,47 +65,58 @@ For optimized flow, your template should include:
 }
 ```
 
-Optional (prompts): add a lightweight prompt updater so the first matching interaction shows a hint.
-See `Template_Tamework_Example` for the full pattern.
+Optional prompt updater:
 
 ```json
 {
   "Continue": true,
   "Sensor": { "Type": "Any" },
-  "Actions": [
-    { "Type": "TameworkInteractPrompt" }
-  ]
+  "Actions": [ { "Type": "TameworkInteractPrompt" } ]
 }
 ```
 
-For vanilla flow, use manual instruction chains (see [Interactions (Vanilla Flow)](Interactions-Vanilla)).
-
-## Step 7: Spawner capture/spawn (optional)
-1. Add the `TameworkSpawn` interaction to your spawner item.
+## Step 7: Spawner items (optional)
+1. Add `TameworkSpawn` to your spawner item interactions.
 2. Create a `TwSpawnerConfig` under:
    `<ModRoot>/Server/Tamework/Items/Spawners/`
 
-See [Items](Items) and [Spawner Config (Assets)](Item-Config).
-
 ## Step 8: Naming items (optional)
-1. Add the `TameworkNameNpc` interaction to your naming item.
+1. Add `TameworkNameNpc` to your naming item interactions.
 2. Create a `TwNameItemConfig` under:
    `<ModRoot>/Server/Tamework/Items/Naming/`
 
-See [Naming Items](Naming-Items).
-After editing spawner or naming configs, run:
+## Step 9: Command items (optional)
+1. Add `TameworkCommand` to your command item interactions.
+2. Create a `TwCommandItemConfig` under:
+   `<ModRoot>/Server/Tamework/Items/Commands/`
+3. Optional: bind secondary use to command-wheel selection with `CommandId: OpenSelectionMenu`.
+
+Minimal interaction wiring:
+
+```json
+"Interactions": {
+  "Primary": {
+    "Interactions": [ { "Type": "TameworkCommand" } ]
+  },
+  "Secondary": {
+    "Interactions": [ { "Type": "TameworkCommand", "CommandId": "OpenSelectionMenu" } ]
+  }
+}
 ```
+
+## Step 10: Reload item configs
+After editing spawner, naming, or command item assets, run:
+
+```text
 /tw reloadconfig
 ```
 
-## Step 9: Add translations
-Add translations to `Server/Languages/en-US/server.lang`:
-```
+## Step 11: Add translations
+Add translations in `Server/Languages/en-US/server.lang`:
+
+```text
 npcRoles.YourMob.name=Your Mob Name
 items.YourSpawner.name=Your Spawner Name
 items.YourNameItem.name=Your Name Item Name
+items.YourCommandItem.name=Your Command Item Name
 ```
-
-## Step 10: Hooks (optional)
-If you need instruction-bridge behavior, use `TriggerNpcHook` + `TameworkHook`.
-See [Hooks and Bridges](Hooks-and-Bridges).

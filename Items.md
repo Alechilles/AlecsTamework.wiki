@@ -1,20 +1,54 @@
 # Items
 
-Tamework's item system includes two primary item types:
+Tamework's item system includes three primary item types:
 - Spawner items (`TwSpawnerConfig` + `TameworkSpawn`)
 - Naming items (`TwNameItemConfig` + `TameworkNameNpc`)
+- Command items (`TwCommandItemConfig` + `TameworkCommand`)
+
+## Command Items
+Command items let players link NPCs and issue commands through configurable command lists.
+
+### Asset Location
+```text
+<ModRoot>/Server/Tamework/Items/Commands/*.json
+```
+
+### Minimal Item Interaction
+```json
+{
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        { "Type": "TameworkCommand" }
+      ]
+    },
+    "Secondary": {
+      "Interactions": [
+        { "Type": "TameworkCommand", "CommandId": "OpenSelectionMenu" }
+      ]
+    }
+  }
+}
+```
+
+### Command Config Highlights
+- `ItemIds`: binds config to one or more item ids.
+- `MembershipMode`: `LinkedOnly`, `OwnerScope`, `MasterTarget`, `LinkedOrMasterTarget`.
+- `RequireOwner`, `RequireTamed`, `AllowedRoles`.
+- `CommandList`: commands with `Steps`, `ModeMapping`, and `Feedback`.
+- Step types: `SetState`, `SetTarget`, `ClearTarget`, `ClearCombat`, `MoveToPosition`, `StoreHome`, `TriggerHook`.
+
+See [Command Items](Command-Items) for the full schema and relocation behavior.
 
 ## Naming Items
-Naming items let players name tamed NPCs via chat. Any item can be a naming item; just add the
-`TameworkNameNpc` item interaction and create a matching `TwNameItemConfig` for the item id.
+Naming items let players name tamed NPCs via chat. Any item can be a naming item; add `TameworkNameNpc` and create a matching `TwNameItemConfig`.
 
-**Asset Location**
-Place naming configs in your mod at:
-```
+### Asset Location
+```text
 <ModRoot>/Server/Tamework/Items/Naming/*.json
 ```
 
-**Minimal Interaction**
+### Minimal Interaction
 ```json
 {
   "Id": "Item_Naming_Tag",
@@ -26,28 +60,17 @@ Place naming configs in your mod at:
 }
 ```
 
-Names are stored in `TameworkNpcNameComponent` and re-applied when the NPC is loaded.
-Spawner capture preserves the Tamework name and restores it on spawn.
+Names are stored in `TameworkNpcNameComponent` and reapplied on load. Spawner capture preserves/restores Tamework names.
 
 See [Naming Items](Naming-Items) for full settings.
 
 ## Spawner Items
-Tamework's spawner item system is centered around `TwSpawnerConfig` assets. These assets control
-capture/spawn rules, owner restrictions, effects, cooldowns, distance limits, and icon overrides.
-
-### How It Works
-- You define an item (empty spawner) in your item assets.
-- You create a `TwSpawnerConfig` asset that targets that item via `EmptyItemId`.
-- The spawner item uses the `TameworkSpawn` item interaction to capture/spawn without requiring NPC-side interaction instructions.
-
-Spawner logic is entirely driven by the config asset, which makes it reliable even if the NPC role template doesn't include any interaction instructions.
+Spawner item behavior is driven by `TwSpawnerConfig`.
 
 ### Asset Location
-Place spawner configs in your mod at:
-```
+```text
 <ModRoot>/Server/Tamework/Items/Spawners/*.json
 ```
-The config id is the filename, but **`EmptyItemId`** determines which empty spawner item uses the config.
 
 ### Minimal Example
 ```json
@@ -70,102 +93,13 @@ The config id is the filename, but **`EmptyItemId`** determines which empty spaw
 }
 ```
 
-### Allowed Roles
-Use `AllowedRoles` to control which NPC roles can be captured/spawned.
+Spawner capture/spawn can work without NPC-side interaction instructions when using `TameworkSpawn`.
 
-```json
-"AllowedRoles": {
-  "Mode": "AllowAll" | "Allowlist" | "Denylist",
-  "Allowlist": ["RoleIdA", "RoleIdB"],
-  "Denylist": ["RoleIdX"]
-}
-```
-Notes:
-- `Allowlist` is the default.
-- If `Allowlist` is selected and the list is empty, nothing can be captured/spawned.
+See [Spawner Config (Assets)](Item-Config) for full field details.
 
-### Capture Settings
-```json
-"Capture": {
-  "ClearsOwner": true,
-  "RequireTamed": true,
-  "OwnerRestricted": true,
-  "RequireOwner": true,
-  "ParticleSystem": "Poof_Small",
-  "SoundEvent": "SFX_Tamework_Poof",
-  "CooldownMs": 0,
-  "MaxDistance": 0.0
-}
-```
-Behavior:
-- `RequireTamed`: only allow capture if the NPC is tamed.
-- `OwnerRestricted`: only the owner can capture.
-- `RequireOwner`: requires an owner to exist at all.
-- `ClearsOwner`: optionally clears ownership on capture.
-- `ParticleSystem` / `SoundEvent`: cosmetic feedback when capture succeeds.
-- `CooldownMs` / `MaxDistance`: throttle spam and enforce proximity.
+## Reloading
+After editing spawner, naming, or command item configs, run:
 
-### Spawn Settings
-```json
-"Spawn": {
-  "AssignsOwner": true,
-  "OwnerRestricted": true,
-  "RequireOwner": true,
-  "ParticleSystem": "Poof_Small",
-  "SoundEvent": "SFX_Tamework_Poof",
-  "CooldownMs": 0,
-  "MaxDistance": 0.0
-}
-```
-Behavior:
-- `AssignsOwner`: sets the spawned NPC's owner to the player who used the spawner.
-- `OwnerRestricted`: only the owner can spawn from this item.
-- `RequireOwner`: requires an owner to exist on the spawner item.
-- `ParticleSystem` / `SoundEvent`: cosmetic feedback on spawn.
-- `CooldownMs` / `MaxDistance`: throttle spam and enforce proximity.
-
-### Icon Overrides
-You can customize the spawner icon based on attachments or role.
-
-Default icon override:
-```json
-"IconDefault": "Icons/ItemsGenerated/Egg_Spawner_Cat.png"
-```
-
-Attachment-based overrides:
-```json
-"IconOverrides": [
-  {
-    "Attachments": { "Coat": "Missy" },
-    "Icon": "Icons/ItemsGenerated/Egg_Spawner_Cat_Missy.png"
-  }
-]
-```
-
-Role-scoped overrides:
-```json
-"IconOverridesByRole": {
-  "Cat_Pet": [
-    {
-      "Attachments": { "Coat": "Missy" },
-      "Icon": "Icons/ItemsGenerated/Egg_Spawner_Cat_Missy.png"
-    }
-  ]
-}
-```
-
-### Spawner-Only Capture/Spawn
-If you use the `TameworkSpawn` interaction on the spawner item, capture/spawn can work **without any interaction instructions** in the NPC role template. Capture gating is controlled by the spawner config asset (tamed/owner/allowed roles, effects, cooldowns, etc.).
-
-### Reloading
-After editing spawner or naming configs, run:
-```
+```text
 /tw reloadconfig
 ```
-This reloads spawner + naming item configs from disk.
-
-### Related Pages
-- [Spawner Config (Assets)](Item-Config)
-- [Naming Items](Naming-Items)
-- [Interactions (Optimized System)](Interactions-Optimized)
-- [Interactions (Vanilla Flow)](Interactions-Vanilla)
