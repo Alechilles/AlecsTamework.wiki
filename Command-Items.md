@@ -1,5 +1,7 @@
 # Command Items
 
+### Note: Command items are a beta feature. Changes to core systems are likely. Expect breaking changes if you implement this in your mod currently.
+
 `TwCommandItemConfig` defines command-tool behavior for `TameworkCommand` items.
 
 ## Asset Location
