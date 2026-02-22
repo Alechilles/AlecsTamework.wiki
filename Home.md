@@ -7,6 +7,7 @@ Alec's Tamework! is a modular framework for tameable NPCs.
 - Spawner capture/spawn via `TwSpawnerConfig` + `TameworkSpawn`
 - Naming items via `TwNameItemConfig` + `TameworkNameNpc`
 - Command tools via `TwCommandItemConfig` + `TameworkCommand`
+  - Includes radial selection + linked companions side panel with per-NPC actions (`Recall`, `Set Home`, `Return Home`, `Unlink`, `Revive` when ready)
 - Instruction bridge hooks via `TriggerNpcHook` + `TameworkHook`
 
 ## Start Here (Recommended Flow)
@@ -50,22 +51,32 @@ Alec's Tamework! is a modular framework for tameable NPCs.
 - `/tw debugspawner [on|off]` toggles spawner raycast diagnostics.
 
 ## Global Config
-Global defaults live in `TwGlobalConfig` assets:
+Global defaults live in sectioned `TwGlobalConfig` assets:
 `<ModRoot>/Server/Tamework/Global/*.json`
 
 Controls include:
 - Ownership damage filters (`BlockOwnerDamage`, `BlockAllPlayerDamageIfOwned`, `InvulnerableIfOwned`)
 - Interaction param defaults (`InteractionConfigParam`, `LovedItemsParam`, `IsHarvestableParam`, `IsMountableParam`, `HarvestContextParam`)
 - Alarm defaults (`HarvestAlarmName`, `InteractionCooldownAlarmPrefix`)
-- Command relocation tuning:
-  - `CommandReturnHomeTeleportDistance`
-  - `CommandReturnHomePathDistanceBeforeTeleport`
-  - `CommandReturnHomeTeleportDelayMs`
-  - `CommandRecallSafeSpawnDistance`
-  - `CommandRecallForceRelocateDistance`
-  - `CommandRelocationRetryIntervalMs`
-  - `CommandRelocationMaxWaitMs`
-  - `CommandRelocationMaxRetryAttempts`
+- Command/runtime tuning (`Command` section):
+  - `ReturnHomeTeleportDistance`
+  - `ReturnHomePathDistanceBeforeTeleport`
+  - `ReturnHomeTeleportDelayMs`
+  - `RecallSafeSpawnDistance`
+  - `RecallForceRelocateDistance`
+  - `RelocationRetryIntervalMs`
+  - `RelocationMaxWaitMs`
+  - `RelocationMaxRetryAttempts`
+  - `DeadRespawnEnabled`
+  - `DeadRespawnCooldownMs`
+  - `DeadRespawnFollowRetryDelayMs`
+  - `DeadRespawnDistanceClose`
+  - `DeadRespawnDistanceNear`
+  - `DeadRespawnDistanceMid`
+  - `DeadRespawnDistanceFar`
+  - `PlacementMinRelativeY`
+  - `PlacementMaxRelativeY`
+  - `LinkedPanelRequireUnlinkConfirm`
 
 Selection rule: highest enabled `Priority` wins (tie-break: lowest asset id, case-insensitive).
 

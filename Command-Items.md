@@ -66,6 +66,11 @@ Step types:
 Secondary use can open `TameworkCommandRadialMenu.ui`.
 - Click a slice to set the selected command.
 - Current implementation supports up to 8 visible command options.
+- The radial page includes a linked-companions side panel with a dynamic scroll list.
+- Linked rows show loaded/unloaded/dead status and health when available.
+- Per-row actions include `Recall`, `Set Home`, `Return Home`, `Unlink`, and `Revive` (when enabled and cooldown-ready).
+- Rows refresh status/health/cooldowns once per second while the menu is open.
+- Unlink can be configured as one-click or two-click confirm.
 
 ## Move/Home/Recall
 `MoveToPosition` and `StoreHome` enable:
@@ -77,16 +82,27 @@ Secondary use can open `TameworkCommandRadialMenu.ui`.
 For distant NPCs:
 - Loaded NPCs use hybrid relocation behavior (path then teleport, or force relocate for recall).
 - Unloaded linked NPCs queue relocation and retry with chunk preload requests.
+- Unloaded identity fallback in panel rows is `Display Name > Name Key > Role ID`.
 
-## Global Tuning (TwGlobalConfig)
-- `CommandReturnHomeTeleportDistance`
-- `CommandReturnHomePathDistanceBeforeTeleport`
-- `CommandReturnHomeTeleportDelayMs`
-- `CommandRecallSafeSpawnDistance`
-- `CommandRecallForceRelocateDistance`
-- `CommandRelocationRetryIntervalMs`
-- `CommandRelocationMaxWaitMs`
-- `CommandRelocationMaxRetryAttempts`
+## Global Tuning (TwGlobalConfig.Command)
+- `ReturnHomeTeleportDistance`
+- `ReturnHomePathDistanceBeforeTeleport`
+- `ReturnHomeTeleportDelayMs`
+- `RecallSafeSpawnDistance`
+- `RecallForceRelocateDistance`
+- `RelocationRetryIntervalMs`
+- `RelocationMaxWaitMs`
+- `RelocationMaxRetryAttempts`
+- `DeadRespawnEnabled`
+- `DeadRespawnCooldownMs`
+- `DeadRespawnFollowRetryDelayMs`
+- `DeadRespawnDistanceClose`
+- `DeadRespawnDistanceNear`
+- `DeadRespawnDistanceMid`
+- `DeadRespawnDistanceFar`
+- `PlacementMinRelativeY`
+- `PlacementMaxRelativeY`
+- `LinkedPanelRequireUnlinkConfirm`
 
 ## NPC-Side Movement Bridge
 For command move/home behavior, include:

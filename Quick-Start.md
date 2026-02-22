@@ -7,7 +7,7 @@ Add the dependency in your mod `manifest.json`:
 
 ```json
 "Dependencies": {
-  "Alechilles:Alec's Tamework!": "2.1.0"
+  "Alechilles:Alec's Tamework!": "2.1.1"
 },
 "IncludesAssetPack": true
 ```
@@ -90,6 +90,7 @@ Optional prompt updater:
 2. Create a `TwCommandItemConfig` under:
    `<ModRoot>/Server/Tamework/Items/Commands/`
 3. Optional: bind secondary use to command-wheel selection with `CommandId: OpenSelectionMenu`.
+4. Linked companions side panel supports per-NPC `Recall`, `Set Home`, `Return Home`, `Unlink`, and `Revive` (when enabled and ready) while the radial menu is open.
 
 Minimal interaction wiring:
 
