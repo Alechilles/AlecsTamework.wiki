@@ -38,6 +38,15 @@ If you’re unsure where to start, open an issue describing what you want to wor
 - **Resources**: match existing file naming conventions and directory structure.
 - **Docs**: keep language clear and actionable. Prefer examples.
 
+## Architecture expectations
+- Prefer orchestrators plus focused service classes over single large handlers.
+- Keep policy/validation, persistence, scheduling/relocation, UI view-model assembly, and feedback dispatch in separate collaborators.
+- For item systems, follow the existing decomposition patterns:
+  - Spawner: `SpawnerFeatureHandler` + `Spawner*Service`
+  - Naming: `NamingFeatureHandler` + `Naming*Service`
+  - Command: `CommandItemFeatureHandler` + `Command*Service`
+- If a change would significantly grow an orchestrator, extract a service in the same change set.
+
 ## Compatibility goals
 - Prefer changes that don’t break existing mod integrations.
 - If a change is breaking, it should be explicit and documented.

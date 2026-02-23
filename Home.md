@@ -80,6 +80,15 @@ Controls include:
 
 Selection rule: highest enabled `Priority` wins (tie-break: lowest asset id, case-insensitive).
 
+## Runtime Architecture (Contributor Snapshot)
+- Runtime flow is organized as orchestrators plus focused services to avoid god classes.
+- Main orchestrators:
+  - `SpawnerFeatureHandler` (with `Spawner*Service` collaborators)
+  - `NamingFeatureHandler` (with `Naming*Service` collaborators)
+  - `CommandItemFeatureHandler` (with `Command*Service` collaborators)
+- Command relocation is handled by `CommandNpcRelocationService` plus `CommandNpcRelocationOnLoadSystem`.
+- Command UI composition is handled by `TameworkCommandSelectionPage` with helper services under `ui/`.
+
 ## Examples Included
 - Template/Mob example pairs for optimized and vanilla interaction flows.
 - Hytalor patch example assets.

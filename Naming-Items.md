@@ -4,6 +4,13 @@
 Naming items use `TwNameItemConfig` assets to control who can name an NPC and what names are allowed.
 Items trigger naming via the `TameworkNameNpc` item interaction, which opens a chat-based prompt.
 
+## Runtime Architecture (Contributor View)
+- Orchestrator: `NamingFeatureHandler`
+- NPC info + policy checks: `NamingNpcInfoService`
+- Effect execution (component writes/cooldowns/consume/feedback): `NamingEffectService`
+
+Keep new naming behavior in these service boundaries to preserve readability.
+
 ## Asset Location
 `<ModRoot>/Server/Tamework/Items/Naming/*.json`
 

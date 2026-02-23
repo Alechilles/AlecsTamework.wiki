@@ -7,7 +7,7 @@ Add the dependency in your mod `manifest.json`:
 
 ```json
 "Dependencies": {
-  "Alechilles:Alec's Tamework!": "2.1.1"
+  "Alechilles:Alec's Tamework!": "2.1.2"
 },
 "IncludesAssetPack": true
 ```
@@ -121,3 +121,4 @@ items.YourSpawner.name=Your Spawner Name
 items.YourNameItem.name=Your Name Item Name
 items.YourCommandItem.name=Your Command Item Name
 ```
+

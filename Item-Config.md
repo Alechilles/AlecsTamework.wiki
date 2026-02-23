@@ -11,6 +11,15 @@ Place spawner configs in your mod at:
 
 The config id is the filename, but `EmptyItemId` determines which empty spawner item uses this config.
 
+**Runtime Architecture (Contributor View)**
+- Orchestrator: `SpawnerFeatureHandler`
+- Policy + validation: `SpawnerCapturePolicyService`, `SpawnerRolePolicyService`, `SpawnerOwnershipPolicyService`
+- Metadata + identity/state: `SpawnerCaptureMetadataService`, `SpawnerNpcIdentityService`, `SpawnerNpcStateService`, `SpawnerItemStackMetadataService`
+- Placement/effects/inventory: `SpawnerSpawnPositionService`, `SpawnerEffectService`, `SpawnerPlayerInventoryService`
+- Capture finalization and linked-companion sync: `SpawnerCaptureFinalizerService`, `SpawnerLinkedNpcSyncService`
+
+Spawner behavior changes should be implemented in these focused services rather than adding branching logic to a single class.
+
 **Minimal Example**
 ```json
 {

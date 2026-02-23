@@ -16,6 +16,18 @@
 - Feedback (chat/HUD/sound/particles).
 - Off-screen queueing for relocation-style commands.
 
+## Runtime Architecture (Contributor View)
+Command runtime is decomposed into focused collaborators:
+- Orchestrator: `CommandItemFeatureHandler`
+- Selection/resolution: `CommandResolutionService`, `CommandRecipientService`
+- Link persistence/mutation: `CommandLinkedNpcRecordStore`, `CommandLinkMutationService`
+- Step execution + move/home handling: `CommandStepExecutionService`, `CommandMenuMoveService`
+- Relocation/revive: `CommandRelocationDispatchService`, `CommandNpcRelocationService`, `CommandRespawnService`, `CommandLinkedNpcDeathService`
+- Linked panel row models: `CommandLinkedPanelEntryService`
+- Feedback dispatch: `CommandFeedbackService`
+
+When extending command behavior, add logic to these service domains instead of expanding the orchestrator.
+
 ## Item Interaction Wiring
 ```json
 "Interactions": {
