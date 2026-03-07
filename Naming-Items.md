@@ -1,25 +1,13 @@
 # Naming Items (TwNameItemConfig)
 
-## Overview
-Naming items use `TwNameItemConfig` assets to control who can name an NPC and what names are allowed.
-Items trigger naming via the `TameworkNameNpc` item interaction, which opens a chat-based prompt.
-
-## Runtime Architecture (Contributor View)
-- Orchestrator: `NamingFeatureHandler`
-- NPC info + policy checks: `NamingNpcInfoService`
-- Effect execution (component writes/cooldowns/consume/feedback): `NamingEffectService`
-
-Keep new naming behavior in these service boundaries to preserve readability.
+Naming items are driven by `TwNameItemConfig` + `TameworkNameNpc`.
 
 ## Asset Location
 `<ModRoot>/Server/Tamework/Items/Naming/*.json`
 
-## Interaction Usage
-Add `TameworkNameNpc` to an item's `Interactions` block:
-
+## Interaction Wiring
 ```json
 {
-  "Id": "Item_Naming_Tag",
   "Interactions": {
     "Primary": [
       { "Type": "TameworkNameNpc" }
@@ -28,85 +16,37 @@ Add `TameworkNameNpc` to an item's `Interactions` block:
 }
 ```
 
-If a naming config is found for the item (by `ItemId`), it is used. If none is found, defaults apply.
+## Runtime Flow
+- UI-first naming via `TameworkNameInputPage`.
+- If UI cannot open, falls back to chat input mode.
+- `cancel` aborts pending fallback chat naming.
 
-## AllowedRoles
-Controls which NPC roles can be named.
-
-Fields:
-- `Mode`: `AllowAll`, `Allowlist`, or `Denylist`
-- `Allowlist`: list of role ids
-- `Denylist`: list of role ids
-
-## Naming Settings
-Fields:
-- `RequireTamed` (default true). Requires the Tamework tamed component.
-- `RequireOwner` (default true). Requires the player to be the owner.
-- `AllowUnownedWhenRequireOwner` (default false). When `RequireOwner` is true, allows naming unowned NPCs.
-- `AllowRename` (default true). Allows renaming if a Tamework name already exists.
-- `ReplaceExisting` (default true). Allows overriding non-Tamework display names.
-- `MinLength` (default 1). Minimum name length.
-- `MaxLength` (default 24). Maximum name length.
-- `AllowedChars` (default `LettersNumbersSpaces`). Preset or regex string.
-- `TrimWhitespace` (default true). Trims leading/trailing whitespace.
-- `ConsumeItem` (default false). Consumes one item on successful naming.
-- `CooldownMs` (optional). Cooldown applied to the held naming item after success.
-- `SoundEvent` / `ParticleSystem` (optional). Feedback on success.
-
-Allowed character presets:
-- `Any`
-- `LettersNumbersSpaces`
-- `LettersNumbers`
-- `LettersSpaces`
-- `Letters`
-- `Numbers`
-- `Ascii`
-
-Custom regex is supported via `AllowedChars: "Regex:<pattern>"`.
-
-## Chat Flow
-When the interaction succeeds, the player is prompted to type a name in chat.
-- Type the desired name in chat to apply it.
-- Type `cancel` to cancel the request.
-
-The server re-validates ownership and tamed state on submission.
+## Common Config Controls
+- Tame/owner requirements:
+  - `RequireTamed`
+  - `RequireOwner`
+  - `AllowUnownedWhenRequireOwner`
+- Rename/replace behavior:
+  - `AllowRename`
+  - `ReplaceExisting`
+- Validation:
+  - `MinLength`, `MaxLength`, `AllowedChars`, `TrimWhitespace`
+- Item/effects:
+  - `ConsumeItem`, `CooldownMs`, `SoundEvent`, `ParticleSystem`
+- Role filters:
+  - `AllowedRoles` (`AllowAll`, `Allowlist`, `Denylist`)
 
 ## Persistence
-Names are stored in `TameworkNpcNameComponent` and re-applied when the NPC is loaded.
-Spawner capture preserves the Tamework name and restores it on spawn.
+- Stored on NPC in `TameworkNpcNameComponent`.
+- Name data is reapplied on load.
+- Capture/spawn preserves and restores naming metadata.
 
-## Example Config
-```json
-{
-  "ItemId": "Item_Naming_Tag",
-  "AllowedRoles": {
-    "Mode": "Allowlist",
-    "Allowlist": [ "Cat_Pet", "Dog_Pet" ]
-  },
-  "Naming": {
-    "RequireTamed": true,
-    "RequireOwner": true,
-    "AllowUnownedWhenRequireOwner": true,
-    "AllowRename": true,
-    "MinLength": 1,
-    "MaxLength": 24,
-    "AllowedChars": "LettersNumbersSpaces",
-    "TrimWhitespace": true,
-    "ReplaceExisting": true,
-    "ConsumeItem": false,
-    "CooldownMs": 15000,
-    "SoundEvent": "SFX_Tamework_NameTag",
-    "ParticleSystem": "Hearts"
-  }
-}
-```
+## Inheritance
+`TwNameItemConfig` supports parent fallback inheritance.
 
-## Example Assets
-Example assets included in the mod:
-- `Server/Tamework/Items/Naming/NameItem_Tamework_Example.json`
-- `Server/Item/Items/Naming/Tamework_Nametag_Example.json`
+## Reload
+Run `/tw reloadconfig` after editing naming item configs.
 
-Translations used by the example item:
-- `items.Tamework_Nametag_Example.name`
-- `items.Tamework_Nametag_Example.description`
-
+## Related Pages
+- [Items](Items)
+- [Config Discovery and Inheritance](Config-Discovery-and-Inheritance)

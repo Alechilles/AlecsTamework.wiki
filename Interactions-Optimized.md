@@ -1,47 +1,29 @@
 # Interactions (Optimized System)
 
-This page documents the optimized interaction system driven by `TwInteractionConfig` and the `TameworkInteract` action.
+This page documents `TwInteractionConfig` + `TameworkInteract`.
 
-If you prefer manual instruction chains, see [Interactions (Vanilla Flow)](Interactions-Vanilla).
+If you want fully manual control, see [Interactions (Vanilla Flow)](Interactions-Vanilla).
 
 ## Overview
+`TameworkInteract` resolves one interaction config, scans entries in order, and executes the first enabled entry whose requirements pass.
 
-`TameworkInteract` resolves a `TwInteractionConfig` and executes the first interaction that matches. Interaction order matters.
+## Asset Location
+`<ModRoot>/Server/Tamework/Interactions/*.json`
 
-## Config location and resolution
-Configs live at `<ModRoot>/Server/Tamework/Interactions/*.json`. The config id is the filename.
-
-Resolution order:
+## Config Resolution
+Order:
 1. Action override `ConfigId`
 2. Role parameter named by `TwGlobalConfig.InteractionConfigParam` (default `InteractionConfigId`)
-3. Enabled config whose `RoleIds` contains the role id and has the highest `Priority`
+3. Highest-priority enabled config whose `RoleIds` includes the NPC role id
 
-Priority defaults to `0`; higher values win. If multiple configs share the same priority, selection order follows asset map iteration.
+## Prompt Updates (optional)
+Run `TameworkInteractPrompt` in role instructions to show the first matching entry's prompt.
 
-## Global defaults
-Default parameter names and alarm names are defined by `TwGlobalConfig` assets under:
-`<ModRoot>/Server/Tamework/Global/*.json`
+Entry prompt controls:
+- `PromptHint`
+- `ShowPrompt`
 
-## Cooldowns
-Cooldowns are enforced in real-time seconds.
-`CooldownSeconds` on an entry overrides `Cooldowns.InteractionSeconds` on the config.
-Cooldown alarms are stored as:
-`<InteractionCooldownAlarmPrefix>_<ConfigId>_<index>`
-(`InteractionCooldownAlarmPrefix` comes from `TwGlobalConfig`; default `TameworkInteract_Cooldown`).
-Use `/tw getalarm` to inspect them.
-
-Contextual interactions (Harvest with interaction context or InteractionContext requirements) will block fall-through
-if their cooldown or harvest alarm is not ready.
-
-## Prompts (optional)
-If you include the `TameworkInteractPrompt` action in your role instructions, Tamework will show a
-prompt for the first matching interaction entry.
-
-Each entry can override prompt behavior with:
-- `PromptHint` (translation key string, e.g. `server.interactionHints.feed`)
-- `ShowPrompt` (boolean; hide prompts for entries that should never show UI)
-
-Default prompt keys (used when `PromptHint` is empty):
+Default hint keys:
 - `server.interactionHints.generic`
 - `server.interactionHints.tame`
 - `server.interactionHints.feed`
@@ -52,205 +34,114 @@ Default prompt keys (used when `PromptHint` is empty):
 - `server.interactionHints.breed`
 - `server.interactionHints.custom`
 
-Define the keys in `Server/Languages/en-US/server.lang` without the `server.` prefix.
+## Cooldowns
+- Real-time seconds.
+- Entry `CooldownSeconds` overrides config-level `Cooldowns.InteractionSeconds`.
+- Alarm naming pattern:
+  `<InteractionCooldownAlarmPrefix>_<ConfigId>_<index>`
+- Prefix comes from `TwGlobalConfig.InteractionDefaults.InteractionCooldownAlarmPrefix`.
 
-## Preset types
-Each preset supports `Enabled` (default true) and optional `CooldownSeconds`.
+Use `/tw getalarm` to inspect cooldown alarms.
 
-### Tame
-Fields:
-- `UseLovedItems` (default true)
-- `ItemsInHand` (string or array)
-- `ItemsParam` (role param that returns string, string[], or JSON array string of item ids)
-- `Role` (optional NPC role id to swap to after taming)
-- `RoleParam` (role param that resolves a role id; overrides `Role`)
+## Preset Interaction Types
 
-Requirements:
-- NPC must be untamed.
-- Held item must match the resolved list.
+### `Tame`
+- Typical fields: `UseLovedItems`, `ItemsInHand`, `ItemsParam`, optional `Role`/`RoleParam`.
+- Effects: set tamed/owner, consume held item, optional role swap.
 
-Effects:
-- Sets tamed true and owner to the player.
-- Consumes the held item.
-- If `Role`/`RoleParam` is provided, swaps the NPC role after taming.
+### `Feed`
+- Supports per-item heal values.
+- Applies manual needs refill rules (if configured).
+- Applies happiness gain through shared happiness progression.
+- Trait key `HappinessGainMultiplier` scales feed happiness gain.
 
-### Feed
-Fields:
-- `UseLovedItems` (default true)
-- `ItemsInHand` (array of string/object entries)
-- `Heal` (global fallback)
-- `ItemsParam` (role param)
+### `Harvest`
+- Uses harvestability/context/alarm gates.
+- Sets NPC state to `$Harvest` when valid.
 
-`ItemsInHand` entries are an array of:
-- `"ItemId"` (string)
-- `{ "Item": "ItemId", "Heal": 8 }`
-`ItemsParam` supports:
-- role param string array of item ids
-- or a JSON array string containing item ids and/or `{ "Item": "...", "Heal": 4 }` objects
+### `Mount`
+- Supports tamed/owner/crouch/mountable checks.
+- Uses mount anchor role params.
 
-Requirements:
-- NPC must be tamed.
-- Held item must match the resolved list.
+### `ModeCycle`
+- Cycles configured state/substate steps.
+- Supports floating text/UI messages.
 
-Effects:
-- Heals the NPC by the per-item override or the global `Heal`.
-- Shows floating combat text for healing.
-- Consumes the held item.
+### `Breed`
+- Implemented in 2.2.0.
+- Uses shared happiness + fertility gating.
+- Applies config state gates (`RequireAdult`, `RequireNotSleeping`, `RequireNotInCombat`, etc.).
+- Supports partner matching, pair movement, hearts, delayed offspring spawn, cooldowns, lifecycle initialization, and inheritance.
 
-### Harvest
-Fields:
-- `RequireTamed` (default true)
-- `RequireHarvestable` (default true)
-- `RequireHarvestAlarmReady` (default true)
-- `RequireHarvestInteractionContext` (default true)
+See [Breeding and Life Stage](Breeding-and-Life-Stage) and [Traits System](Traits-System).
 
-Uses role params named by `TwGlobalConfig.IsHarvestableParam` and `TwGlobalConfig.HarvestContextParam`
-(defaults `IsHarvestable`, `HarvestInteractionContext`), plus the `TwGlobalConfig.HarvestAlarmName` alarm
-(default `Harvest_Ready`).
+## Custom Interactions
+`Type: "Custom"` exposes full `Requires` + `Effects`.
 
-Effects:
-- Sets state `$Harvest` on the NPC.
+## Requirement Buckets
+`Requires` supports:
+- `All`: all specified checks must pass.
+- `Any`: at least one specified check must pass.
 
-### Mount
-Fields:
-- `RequireTamed` (default true)
-- `RequireOwner` (default true)
-- `RequireMountable` (default true)
-- `RequireCrouching` (default true)
-
-Effects:
-- Attempts to mount the NPC using `NPCMountComponent`.
-- Uses role params `MountAnchorX`, `MountAnchorY`, `MountAnchorZ`, and optional `MountMovementConfig`.
-
-### ModeCycle
-Fields:
-- `RequireTamed` (default true)
-- `RequireOwner` (default true)
-- `ShowFloatingText` (default false)
-- `ShowUiMessage` (default false)
-- `Cycle` (array of `ModeStep`)
-
-`ModeStep` fields:
-- `State`
-- `SubState`
-- `Message` (used by `ShowFloatingText` / `ShowUiMessage`)
-
-If `Cycle` is empty, default cycle is `Hold -> Idle -> Defend`.
-
-### Breed
-Fields:
-- `RequireTamed` (default true)
-- `MinHappiness` (reserved)
-- `FertilityBonus` (reserved)
-
-Effects:
-- Not implemented yet (logs a warning).
-
-## Custom interactions
-`Type: "Custom"` exposes full `Requires` + `Effects` control.
-
-## Requirements
-`Requires` has two buckets: `All` and `Any`.
-- `All` must pass.
-- `Any` is optional; if present, at least one requirement must pass.
-Within each requirement array, any entry can satisfy that requirement type. Empty arrays are ignored.
-
-Basic toggles:
-- `LovedItems` (uses `TwGlobalConfig.LovedItemsParam`)
-- `IsHarvestable` (uses `TwGlobalConfig.IsHarvestableParam`)
-- `IsMountable` (uses `TwGlobalConfig.IsMountableParam`)
+### Basic booleans
+- `LovedItems`
+- `IsHarvestable`
+- `IsMountable`
 - `IsTamed`
 - `IsNotTamed`
+- `PlayerHandEmpty`
 - `PlayerCrouching`
 - `PlayerIsOwner`
-- `HarvestAlarmReady` (checks `TwGlobalConfig.HarvestAlarmName`)
-- `HarvestInteractionContext` (checks `TwGlobalConfig.HarvestContextParam`; blank is allowed)
+- `HarvestAlarmReady`
+- `HarvestInteractionContext`
 
-Custom requirements (arrays):
-- `ItemsInHand`: `Items` (array), optional `ItemsParam`, optional `Quantity`.
-- `ItemsInInventory`: `Items` (array), optional `ItemsParam`, optional `Quantity`.
-- `ItemsEquipped`: `Items` (optional array), `ItemsParam` (optional), and `Slots` (enum array). If `Items` is empty, any item in the slot passes.
+### Structured requirements
+- `ItemsInHand`
+- `ItemsInInventory`
+- `ItemsEquipped`
+- `Parameter`
+- `AlarmState`
+- `NpcState`
+- `PlayerMovementState`
+- `InteractionContext`
 
-Slot values:
-`Head`, `Chest`, `Hands`, `Legs`, `Armor`, `Equipped`, `Utility`, `Accessory`, `Accessories`
-
-- `Parameter`: `Name`, `Operator`, `Value` (single or array), `Match` (`Any` or `All`).
-
-Numeric comparison is used if both the param and value parse as numbers; otherwise string equality is used for `Equals` and `NotEquals`.
-
-- `AlarmState`: `AlarmParam`, `Name`, and `State` (`Unset`, `Active`, `Passed`).
-
-If an alarm does not exist, it is treated as `Unset`.
-
-- `NpcState`: `State` and `SubState`. `State` can be `Primary.SubState`. If `State` is blank, `SubState` matches the current substate only.
-- `PlayerMovementState`: `State` with enum values `Crouching`, `Walking`, `Running`, `Sprinting`, `Idle`, `Mounting`, `Sleeping`.
-- `InteractionContext`: `Context` or `ContextParam`.
-
-If `ContextParam` resolves to a value, it is used. Otherwise `Context` is used. The context must exist and match a contextual interaction on the NPC.
-
-`ItemsParam` for item requirements accepts a role param that returns:
-- a string array of item ids
-- or a JSON array string of item ids and/or objects with `Item`/`item` fields
+### Parameter requirement notes
+- `Parameter.Value` values are string-based in config schema.
+- Matching supports numeric operators when both sides parse as numbers.
+- For booleans, use string values like `"true"` / `"false"`.
+- Parameter matching evaluates across resolved role/global/exec/sensor fallback scopes.
 
 ## Effects
-Available effects for custom interactions:
-- `SetTamed` `{ "Value": true | false }`
-- `SetOwner` `{ "Source": "Player" | "None" | "Custom", "Uuid": "...", "Name": "..." }`
-- `ModifyStats` `{ "Stats": [ { "StatId": "...", "Amount": 5 } ] }`
-- `SetState` `{ "State": "...", "SubState": "..." }`
-- `SetRole` `{ "Role": "...", "RoleParam": "RoleIdParam" }` (RoleParam overrides Role when resolved; role swaps run before other effects)
-- `RemoveItemsHand` `{ "Quantity": 1 }`
-- `AddItemsHand` `{ "Items": [ { "Item": "...", "Quantity": 1 } ] }`
-- `RemoveItemsInventory` `{ "Items": [ { "Item": "...", "Quantity": 1 } ] }`
-- `AddItemInventory` `{ "Items": [ { "Item": "...", "Quantity": 1 } ] }`
-- `Mount` `true`
-- `PlaySound` `{ "SoundEvent": "...", "Volume": 1, "Pitch": 1, "Offset": [0,0,0], "PlayerOnly": false }`
-- `SpawnParticles` `{ "ParticleSystem": "...", "Offset": [0,0,0], "Color": "#RRGGBB", "PlayerOnly": false }`
-- `DropItem` `{ "Item": "...", "DropList": "...", "QuantityMin": 1, "QuantityMax": 1, "ThrowSpeed": 0 }`
-- `TriggerNpcHook` `{ "HookId": "...", "PlayerOnly": true, "Consume": true }`
-- `ShowFloatingText` `{ "Message": "+10 HP" }`
-- `ShowUiMessage` `{ "Message": "Mode: Defend" }`
+Common effects include:
+- Ownership/taming: `SetOwner`, `SetTamed`
+- State/role: `SetState`, `SetRole`
+- Item ops: `RemoveItemsHand`, `AddItemsHand`, `RemoveItemsInventory`, `AddItemInventory`
+- Presentation: `ShowFloatingText`, `ShowUiMessage`, `PlaySound`, `SpawnParticles`
+- Utility: `ModifyStats`, `Mount`, `DropItem`, `TriggerNpcHook`
 
-Item list resolution for inventory effects:
-- `RemoveItemsHand`, `AddItemsHand`, `RemoveItemsInventory`, and `AddItemInventory` accept `ItemsParam`.
-- `ItemsParam` supports string arrays of item ids, or a JSON array string of item ids and/or objects
-  with `Item`/`Quantity` fields (quantity defaults to 1).
+## Recommended Role Instruction Snippet
+```json
+"Actions": [
+  {
+    "Type": "LockOnInteractionTarget",
+    "TargetSlot": { "Compute": "MasterTargetSlot" }
+  },
+  { "Type": "TameworkInteract" }
+]
+```
 
-## Action overrides
-`TameworkInteract` can override role params:
+Optional action-level overrides:
 - `ConfigId`
 - `LovedItems`
 - `IsMountable`
 - `IsHarvestable`
 - `HarvestInteractionContext`
 
-Defaults for these param names are defined in `TwGlobalConfig`.
-
-## Example
-```json
-{
-  "RoleIds": ["Mob_Tamework_Interact_Test"],
-  "Interactions": [
-    { "Type": "Tame" },
-    {
-      "Type": "Custom",
-      "Requires": {
-        "All": {
-          "IsTamed": true,
-          "ItemsInHand": [
-            { "Items": ["Tool_Shears_Basic"] }
-          ],
-          "HarvestAlarmReady": true,
-          "HarvestInteractionContext": true
-        }
-      },
-      "Effects": {
-        "SetState": { "State": "$Harvest" }
-      }
-    },
-    { "Type": "ModeCycle" }
-  ]
-}
-```
-
-For item-related behavior (spawners, capture/spawn rules), see [Items](Items).
+## Related Pages
+- [Config Discovery and Inheritance](Config-Discovery-and-Inheritance)
+- [Actions and Sensors](Actions-and-Sensors)
+- [Hooks and Bridges](Hooks-and-Bridges)
+- [Happiness System](Happiness-System)
+- [Needs System](Needs-System)
+- [Breeding and Life Stage](Breeding-and-Life-Stage)
+- [Traits System](Traits-System)

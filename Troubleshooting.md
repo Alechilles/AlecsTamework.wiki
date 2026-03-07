@@ -1,40 +1,47 @@
 # Troubleshooting
 
-## Prompt debugging
-- Use `/tw debugprompt [on|off]` to enable prompt diagnostics.
-- Prompt hint keys are `server.interactionHints.*` and must be present in `Server/Languages/en-US/server.lang` without the `server.` prefix.
+## Quick Checks
+- Verify the NPC role id matches the intended config `RoleIds`.
+- Verify config `Enabled` and `Priority` values.
+- Verify template includes expected instruction components.
+- Check server logs for builder/config decode errors.
 
-## Spawner debugging
-- Use `/tw debugspawner [on|off]` to enable spawner raycast diagnostics.
+## Interaction System
+- If no interaction triggers: check `TwInteractionConfig` resolution and requirement gates.
+- If prompts are stale/wrong: verify `TameworkInteractPrompt` is running and use `/tw debugprompt`.
+- If `Parameter` requirements fail unexpectedly: remember values are string-based in schema (`"true"`, `"false"`, numeric strings).
+- If cooldown appears stuck: inspect alarm state with `/tw getalarm`.
 
-## Alarm debugging
-- Use `/tw getalarm [AlarmName] [NpcUuid]` to inspect alarm state and remaining cooldowns.
+## Needs/Breeding/Traits
+- Use `/tw getneeds`, `/tw gethappiness`, `/tw gettraits`, `/tw getlifestage` on the same NPC.
+- If progression seems absent, verify matching role-scoped configs exist and are enabled.
+- If breeding does not start, verify:
+  - happiness threshold/effective fertility
+  - adult/stage gating
+  - sleep/combat gating
+  - cooldown state
 
-## Hook debugging
-- Use `/tw debughook [on|off]` to enable hook diagnostics.
-- Ensure instruction nodes use `Sensor` (singular), not `Sensors`.
+## Naming Items
+- Naming is UI-first with chat fallback.
+- If UI does not open, check for fallback prompt and submit name in chat.
 
-## Command item debugging
-- Verify the item id is registered in `TwCommandItemConfig.ItemIds`.
-- If right click does nothing, confirm secondary interaction uses:
-  - `{ "Type": "TameworkCommand", "CommandId": "OpenSelectionMenu" }`
-- If move/home commands do nothing, ensure your NPC includes `Component_Tamework_Instruction_Command_Move`.
-- If command execution says no matches, verify:
-  - link state (`LinkEnabled`, `LinkUseTogglesMembership`)
-  - `MembershipMode`
-  - `RequireOwner`, `RequireTamed`
-  - `AllowedRoles`
-  - radius and max targets
-- If unloaded pets are not relocating, verify command feedback shows queued counts and check command relocation fields in `TwGlobalConfig`.
+## Command Items
+- If follow/recall seems inert, ensure command move bridge component is present.
+- Validate `MembershipMode`, role filters, tamed/owner requirements, and tool links.
+- Use linked panel row status plus `/tw findnpc` for identity/location confirmation.
 
-## Reloading configs
-After editing item config assets, run:
+## Spawner Items
+- If capture fails, verify role filter mode/list and tamed/owner policy flags.
+- If spawn metadata is missing, verify the item actually carries captured metadata and matched config.
 
-```text
-/tw reloadconfig
-```
+## Debug Toggles
+- `/tw debughook`
+- `/tw debugprompt`
+- `/tw debugspawner`
+- `/tw debuglag`
 
-This reloads:
-- `TwSpawnerConfig`
-- `TwNameItemConfig`
-- `TwCommandItemConfig`
+## Reloading
+Use `/tw reloadconfig` after item config edits (`Spawner`, `Naming`, `Command`).
+
+## Time/Timestamp Note
+World-time values can be negative and still valid. Do not treat negative timer/cooldown timestamps as invalid by default.

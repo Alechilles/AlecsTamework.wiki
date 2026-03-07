@@ -1,18 +1,24 @@
 # Hooks and Bridges
 
-Hooks let `TwInteractionConfig` (or command steps) trigger NPC instruction chains without directly mutating role state/alarm logic.
+Hooks bridge optimized interactions into instruction-driven NPC behavior.
 
-## How It Works
-1. A hook source writes `TameworkHookComponent` onto the NPC.
-2. `TameworkHook` sensor matches by `HookId`.
-3. Sensor can consume the hook so it only fires once.
+## Core Pattern
+1. Interaction effect emits a hook (`TriggerNpcHook`).
+2. NPC instruction sensor reads it (`TameworkHook`).
+3. Instruction branch executes behavior and optionally consumes hook.
 
-Hook sources:
-- `TriggerNpcHook` effect in `TwInteractionConfig`.
-- Command item step `TriggerHook`.
-- Command item move step internals (`MoveToPosition`) which emit movement hook ids.
+## TriggerNpcHook Effect
+Fields:
+- `HookId` (required)
+- `PlayerOnly` (optional)
+- `Consume` (optional)
 
-## Hook Payload
+## TameworkHook Sensor
+Fields:
+- `HookId` (required)
+- `Consume` (optional)
+
+Context params exposed:
 - `HookId`
 - `HookPlayerId`
 - `HookPlayerName`
@@ -23,39 +29,17 @@ Hook sources:
 - `HookTargetY`
 - `HookTargetZ`
 
-When target-position values exist, `TameworkHook` also exposes them through its position provider (useful for seek/move instruction logic).
+## Important Validation Note
+Use `Sensor` (singular) in instruction nodes, not `Sensors`.
 
-## Triggering a Hook (TwInteractionConfig)
-```json
-{
-  "Type": "Custom",
-  "Effects": {
-    "TriggerNpcHook": {
-      "HookId": "FeedHook",
-      "PlayerOnly": true,
-      "Consume": true
-    }
-  }
-}
-```
-
-## Handling the Hook (Template)
-```json
-{
-  "Sensor": { "Type": "TameworkHook", "HookId": "FeedHook", "Consume": true },
-  "Actions": [
-    { "Type": "TameworkSetTamed", "Value": true }
-  ]
-}
-```
-
-## Command Move Bridge Example
-Command move hooks commonly use ids:
+## Command-Bridge Usage
+Command move/home flows use hook ids such as:
 - `Tamework.Command.MoveToPosition.RaycastHit`
 - `Tamework.Command.MoveToPosition.StoredHome`
 
-`Component_Tamework_Instruction_Command_Move` is the built-in bridge that listens for those hooks and runs seek behavior.
+These are consumed by movement components like `Component_Tamework_Instruction_Command_Move`.
 
-## Notes
-- Use `Sensor` (singular) in instructions. `Sensors` is invalid and can create always-match behavior.
-- Only one hook payload is stored per NPC at a time; newer hook writes replace older values.
+## Related Pages
+- [Interactions (Optimized System)](Interactions-Optimized)
+- [Actions and Sensors](Actions-and-Sensors)
+- [Command Items](Command-Items)

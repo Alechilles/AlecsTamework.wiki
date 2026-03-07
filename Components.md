@@ -3,24 +3,45 @@
 Tamework includes ECS components and reusable JSON instruction components.
 
 ## ECS Components
-- `TameworkOwnerComponent`: stores owner UUID + owner name.
-- `TameworkTamedComponent`: stores tamed flag.
-- `TameworkHookComponent`: stores latest hook payload used by `TameworkHook`.
-- `TameworkNpcNameComponent`: stores custom NPC naming metadata.
-- `TameworkCommandLinksComponent`: stores per-owner linked command tool ids on NPCs.
+- `TameworkOwnerComponent`
+- `TameworkTamedComponent`
+- `TameworkHookComponent`
+- `TameworkNpcNameComponent`
+- `TameworkCommandLinksComponent`
+- `TameworkHappinessComponent`
+- `TameworkNeedsComponent`
+- `TameworkBreedingComponent`
+- `TameworkTraitsComponent`
+- `TameworkAttachmentsComponent`
+- `TameworkLifeStageComponent`
 
-## JSON Instruction Components
-- `Component_Tamework_Instruction_Follow_Simple_TP`: simple follow + teleport when too far.
-- `Component_Tamework_Instruction_Follow_Simple`: basic follow behavior.
-- `Component_Tamework_Instruction_Follow_Advanced`: advanced follow behavior.
-- `Component_Tamework_Instruction_Defend`: defend behavior (now supports configurable follow macro fallback).
-- `Component_Tamework_Instruction_Intelligent_Chase`: chase logic used by defend.
-- `Component_Tamework_Instruction_Hold`: hold/stay behavior.
-- `Component_Tamework_Instruction_Sleep`: sleep behavior.
-- `Component_Tamework_Instruction_Sleep_Nap`: nap sub-behavior for sleep.
-- `Component_Tamework_Instruction_Command_Move`: command hook bridge for move-to-ping and return-home movement.
+## Instruction Components (JSON assets)
+Core behavior components under `Server/NPC/Roles/_Core/Components` include:
+- `Component_Tamework_Instruction_Ambient_Idle`
+- `Component_Tamework_Instruction_Wander`
+- `Component_Tamework_Instruction_Hold`
+- `Component_Tamework_Instruction_Sleep`
+- `Component_Tamework_Instruction_Sleep_Nap`
+- `Component_Tamework_Instruction_Follow_Simple`
+- `Component_Tamework_Instruction_Follow_Simple_TP`
+- `Component_Tamework_Instruction_Follow_Advanced`
+- `Component_Tamework_Instruction_Defend`
+- `Component_Tamework_Instruction_Intelligent_Chase`
+- `Component_Tamework_Instruction_Command_Move`
+- `Component_Tamework_Instruction_Breeding_Pair`
+- `Component_Tamework_Instruction_Flock_Follow_Wander`
+- `Component_Tamework_Instruction_Needs_Seek_Resource`
+- `Component_Tamework_Instruction_Needs_Seek_Resource_Sensor`
+- `Component_Tamework_Instruction_SeekFood_PlayerFollow`
 
 ## Notes
-- Follow components expose `Tamework.Instruction.Follow` interfaces for computed-follow references.
-- `Component_Tamework_Instruction_Defend` can delegate non-combat follow via `DefendFollowMacroElement` (default: `Component_Tamework_Instruction_Follow_Simple_TP`).
-- `Component_Tamework_Instruction_Command_Move` is the recommended bridge when using command steps with `MoveToPosition`.
+- Follow and defend behavior can be swapped/composed through template params and macro references.
+- Needs and breeding are split into sensor-driven entry components and action/consume components.
+- Life stage, traits, and attachment components are persisted and used across capture/respawn and role/model transitions.
+
+## Related Pages
+- [Actions and Sensors](Actions-and-Sensors)
+- [Templates](Templates)
+- [Needs System](Needs-System)
+- [Breeding and Life Stage](Breeding-and-Life-Stage)
+- [Traits System](Traits-System)

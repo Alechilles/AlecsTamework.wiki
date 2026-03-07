@@ -1,48 +1,36 @@
-# Quick-Start
+# Quick-Start (2.2.0)
 
-This guide walks from zero to full Tamework integration. If you only need interactions, you can stop after Step 6.
+This guide gets a new NPC integrated with Tamework quickly.
 
-## Step 1: Install dependency
-Add the dependency in your mod `manifest.json`:
+## 1) Add dependency
+In your mod `manifest.json`:
 
 ```json
 "Dependencies": {
-  "Alechilles:Alec's Tamework!": "2.1.2"
+  "Alechilles:Alec's Tamework!": "2.2.0"
 },
 "IncludesAssetPack": true
 ```
 
-Tamework ships as a jar with embedded assets and enforces early asset-pack ordering at runtime.
+## 2) Choose interaction path
+- Recommended: optimized interactions (`TameworkInteract` + `TwInteractionConfig`).
+- Alternative: manual/vanilla instruction chains.
 
-## Step 2: Choose interaction path
-- **Optimized**: `TameworkInteract` + `TwInteractionConfig` (recommended).
-- **Vanilla**: manual instruction chains for full control.
+## 3) Copy a template and role
+Start from one of the included examples:
+- `Template_Tamework_Example`
+- `Template_Tamework_Example_Simple`
+- `_Vanilla` variants if you want manual interaction flow
 
-You can mix paths across different NPCs.
+Create/copy a role and point it to your template.
 
-## Step 3: Copy a template
-Pick one:
-- Optimized: `Template_Tamework_Example_Simple` or `Template_Tamework_Example`
-- Vanilla: `Template_Tamework_Example_Simple_Vanilla` or `Template_Tamework_Example_Vanilla`
-- Testbed: `Template_Tamework_Interact_Test`
+## 4) Add interaction config (optimized path)
+Create `Server/Tamework/Interactions/<YourConfigId>.json`.
+Minimal example:
 
-## Step 4: Create a role
-Copy a role and point it to your template:
-- `Mob_Tamework_Example_Simple`
-- `Mob_Tamework_Example`
-- `Mob_Tamework_Example_Simple_Vanilla`
-- `Mob_Tamework_Example_Vanilla`
-
-Update visuals, display name, and role params.
-
-## Step 5: (Optimized only) Create TwInteractionConfig
-Create an asset in:
-`<ModRoot>/Server/Tamework/Interactions/`
-
-Example:
 ```json
 {
-  "RoleIds": ["YourMobRoleId"],
+  "RoleIds": ["YourRoleId"],
   "Interactions": [
     { "Type": "Tame" },
     { "Type": "ModeCycle" }
@@ -50,8 +38,7 @@ Example:
 }
 ```
 
-## Step 6: Wire interaction instruction
-Optimized flow typically includes:
+## 5) Wire interaction instruction in template
 
 ```json
 "InteractionInstruction": {
@@ -71,54 +58,62 @@ Optional prompt updater:
 {
   "Continue": true,
   "Sensor": { "Type": "Any" },
-  "Actions": [ { "Type": "TameworkInteractPrompt" } ]
+  "Actions": [
+    { "Type": "TameworkInteractPrompt" }
+  ]
 }
 ```
 
-## Step 7: Spawner items (optional)
-1. Add `TameworkSpawn` to your spawner item interactions.
-2. Create a `TwSpawnerConfig` under:
-   `<ModRoot>/Server/Tamework/Items/Spawners/`
+## 6) Add optional item systems
+- Spawner: add `TameworkSpawn` and create `TwSpawnerConfig`.
+- Naming: add `TameworkNameNpc` and create `TwNameItemConfig`.
+- Commands: add `TameworkCommand` and create `TwCommandItemConfig`.
 
-## Step 8: Naming items (optional)
-1. Add `TameworkNameNpc` to your naming item interactions.
-2. Create a `TwNameItemConfig` under:
-   `<ModRoot>/Server/Tamework/Items/Naming/`
-
-## Step 9: Command items (optional)
-1. Add `TameworkCommand` to your command item interactions.
-2. Create a `TwCommandItemConfig` under:
-   `<ModRoot>/Server/Tamework/Items/Commands/`
-3. Optional: bind secondary use to command-wheel selection with `CommandId: OpenSelectionMenu`.
-4. Linked companions side panel supports per-NPC `Recall`, `Set Home`, `Return Home`, `Unlink`, and `Revive` (when enabled and ready) while the radial menu is open.
-
-Minimal interaction wiring:
+Command tool interaction wiring:
 
 ```json
 "Interactions": {
   "Primary": {
-    "Interactions": [ { "Type": "TameworkCommand" } ]
+    "Interactions": [
+      { "Type": "TameworkCommand" }
+    ]
   },
   "Secondary": {
-    "Interactions": [ { "Type": "TameworkCommand", "CommandId": "OpenSelectionMenu" } ]
+    "Interactions": [
+      { "Type": "TameworkCommand", "CommandId": "OpenSelectionMenu" }
+    ]
   }
 }
 ```
 
-## Step 10: Reload item configs
-After editing spawner, naming, or command item assets, run:
+## 7) Add progression configs (optional but recommended)
+If you want full progression behavior, add role-matching assets under:
+- `Server/Tamework/Happiness/`
+- `Server/Tamework/Needs/`
+- `Server/Tamework/Breeding/`
+- `Server/Tamework/Traits/`
+
+## 8) Add translations
+Add item/role/prompt keys in `Server/Languages/en-US/server.lang`.
+
+## 9) Reload item feature configs (when needed)
+After editing item feature config assets:
 
 ```text
 /tw reloadconfig
 ```
 
-## Step 11: Add translations
-Add translations in `Server/Languages/en-US/server.lang`:
+This reloads:
+- `TwSpawnerConfig`
+- `TwNameItemConfig`
+- `TwCommandItemConfig`
 
-```text
-npcRoles.YourMob.name=Your Mob Name
-items.YourSpawner.name=Your Spawner Name
-items.YourNameItem.name=Your Name Item Name
-items.YourCommandItem.name=Your Command Item Name
-```
-
+## 10) Debug quickly
+Useful commands while integrating:
+- `/tw getowner`
+- `/tw gettamed`
+- `/tw gethappiness`
+- `/tw getneeds`
+- `/tw gettraits`
+- `/tw getlifestage`
+- `/tw getalarm`

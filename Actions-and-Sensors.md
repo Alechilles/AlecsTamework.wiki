@@ -1,25 +1,32 @@
 # Actions and Sensors
 
-This page lists plugin-provided NPC actions/sensors and custom item interactions.
+This page lists Tamework-specific NPC builder actions/sensors and item interactions.
 
-## NPC Actions
-- `TameworkInteract`: optimized interaction pipeline using `TwInteractionConfig`.
-- `TameworkInteractPrompt`: prompt updater based on first matching interaction.
-- `TameworkSetOwner`: sets owner to interacting player.
-- `TameworkSetTamed`: sets tamed flag.
-- `TameworkCaptureOwner`: owner-side capture action (legacy flow).
-- `TameworkCaptureStranger`: stranger capture action (legacy flow).
-- `TameworkCaptureWild`: wild capture action (legacy flow).
-- `TameworkDenyCaptureUntamed`: deny capture when untamed.
-- `TameworkDenyInteract`: deny non-owner interaction.
+## NPC Action Builder IDs
+- `TameworkInteract`
+- `TameworkInteractPrompt`
+- `TameworkSetOwner`
+- `TameworkSetTamed`
+- `TameworkCaptureOwner`
+- `TameworkCaptureStranger`
+- `TameworkCaptureWild`
+- `TameworkDenyCaptureUntamed`
+- `TameworkDenyInteract`
+- `TameworkNeedsResourceConsume`
+- `TameworkHarvestDrop`
+- `TameworkDebugMessage`
 
-## NPC Sensors
+## NPC Sensor Builder IDs
 - `TameworkIsOwner`
 - `TameworkHasOwner`
 - `TameworkIsTamed`
+- `TameworkLifeStage`
 - `TameworkHook`
+- `TameworkNeedBelow`
+- `TameworkNeedsResourceTarget`
 
-`TameworkHook` extra params:
+## Hook Sensor Context Params
+`TameworkHook` exposes:
 - `HookId`
 - `HookPlayerId`
 - `HookPlayerName`
@@ -31,12 +38,12 @@ This page lists plugin-provided NPC actions/sensors and custom item interactions
 - `HookTargetZ`
 
 ## Item Interactions
-- `TameworkSpawn`: spawner capture/spawn interaction.
-- `TameworkNameNpc`: naming-item interaction.
-- `TameworkCommand`: command-item interaction (link/select/dispatch).
+- `TameworkSpawn`
+- `TameworkNameNpc`
+- `TameworkCommand`
 
 ## Related Pages
 - [Interactions (Optimized System)](Interactions-Optimized)
-- [Items](Items)
-- [Command Items](Command-Items)
 - [Hooks and Bridges](Hooks-and-Bridges)
+- [Items](Items)
+- [Commands and Debugging](Commands-and-Debugging)

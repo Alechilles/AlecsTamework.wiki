@@ -1,10 +1,19 @@
 # Interactions and Items
 
-This content is now split into dedicated pages:
+This index page points to the main interaction/item docs.
+
+## Interactions
 - [Interactions (Optimized System)](Interactions-Optimized)
 - [Interactions (Vanilla Flow)](Interactions-Vanilla)
-- [Items](Items)
-- [Command Items](Command-Items)
-- [Naming Items](Naming-Items)
+- [Hooks and Bridges](Hooks-and-Bridges)
 
-The vanilla interaction flow is fully supported and is a great choice when you want more granular control.
+## Items
+- [Items](Items)
+- [Spawner Config (TwSpawnerConfig)](Item-Config)
+- [Naming Items](Naming-Items)
+- [Command Items](Command-Items)
+
+## Supporting Pages
+- [Config Discovery and Inheritance](Config-Discovery-and-Inheritance)
+- [Commands and Debugging](Commands-and-Debugging)
+- [Troubleshooting](Troubleshooting)
