@@ -7,17 +7,16 @@ If you want fully manual control, see [Interactions (Vanilla Flow)](Interactions
 ## Overview
 `TameworkInteract` resolves one interaction config, scans entries in order, and executes the first enabled entry whose requirements pass.
 
-## Asset Location
+## Asset location
 `<ModRoot>/Server/Tamework/Interactions/*.json`
 
-## Config Resolution
-Order:
+## Config resolution order
 1. Action override `ConfigId`
-2. Role parameter named by `TwGlobalConfig.InteractionConfigParam` (default `InteractionConfigId`)
-3. Highest-priority enabled config whose `RoleIds` includes the NPC role id
+2. Role parameter named by `TwGlobalConfig.InteractionDefaults.InteractionConfigParam` (default `InteractionConfigId`)
+3. Highest-priority enabled config matching `RoleIds`
 
-## Prompt Updates (optional)
-Run `TameworkInteractPrompt` in role instructions to show the first matching entry's prompt.
+## Prompts (optional)
+Run `TameworkInteractPrompt` in role instructions to show the first matching entry prompt.
 
 Entry prompt controls:
 - `PromptHint`
@@ -36,52 +35,42 @@ Default hint keys:
 
 ## Cooldowns
 - Real-time seconds.
-- Entry `CooldownSeconds` overrides config-level `Cooldowns.InteractionSeconds`.
-- Alarm naming pattern:
-  `<InteractionCooldownAlarmPrefix>_<ConfigId>_<index>`
-- Prefix comes from `TwGlobalConfig.InteractionDefaults.InteractionCooldownAlarmPrefix`.
+- Entry `CooldownSeconds` overrides config-level cooldown.
+- Alarm pattern: `<InteractionCooldownAlarmPrefix>_<ConfigId>_<index>`.
 
-Use `/tw getalarm` to inspect cooldown alarms.
+Use `/tw getalarm` for inspection.
 
-## Preset Interaction Types
-
+## Preset interactions
 ### `Tame`
-- Typical fields: `UseLovedItems`, `ItemsInHand`, `ItemsParam`, optional `Role`/`RoleParam`.
-- Effects: set tamed/owner, consume held item, optional role swap.
+- Supports `UseLovedItems`, `ItemsInHand`, `ItemsParam`, optional `Role`/`RoleParam`.
 
 ### `Feed`
 - Supports per-item heal values.
-- Applies manual needs refill rules (if configured).
-- Applies happiness gain through shared happiness progression.
-- Trait key `HappinessGainMultiplier` scales feed happiness gain.
+- Applies shared happiness gain (trait-scaled by `HappinessGainMultiplier`).
+- Applies manual needs refill when configured.
 
 ### `Harvest`
-- Uses harvestability/context/alarm gates.
-- Sets NPC state to `$Harvest` when valid.
+- Uses harvestability/context/alarm gates and triggers `$Harvest`.
 
 ### `Mount`
-- Supports tamed/owner/crouch/mountable checks.
-- Uses mount anchor role params.
+- Supports tame/owner/crouch/mountable checks and mount-anchor params.
+- Mounted nameplate hide/restore safety is built in.
 
 ### `ModeCycle`
-- Cycles configured state/substate steps.
-- Supports floating text/UI messages.
+- Cycles authored state/substate steps and can emit floating text/UI message feedback.
 
 ### `Breed`
-- Implemented in 2.2.0.
-- Uses shared happiness + fertility gating.
-- Applies config state gates (`RequireAdult`, `RequireNotSleeping`, `RequireNotInCombat`, etc.).
-- Supports partner matching, pair movement, hearts, delayed offspring spawn, cooldowns, lifecycle initialization, and inheritance.
+- Uses effective fertility gating (`Happiness * FertilityMultiplier + FertilityBonus`).
+- Enforces breeding config gates (`RequireAdult`, `RequireNotSleeping`, `RequireNotInCombat`, etc.).
+- Handles partner matching, pair movement, hearts, delayed offspring spawn, cooldowns, and lifecycle initialization.
 
-See [Breeding and Life Stage](Breeding-and-Life-Stage) and [Traits System](Traits-System).
+## Custom interactions
+`Type: "Custom"` gives full `Requires` + `Effects` control.
 
-## Custom Interactions
-`Type: "Custom"` exposes full `Requires` + `Effects`.
-
-## Requirement Buckets
+## Requirement buckets
 `Requires` supports:
-- `All`: all specified checks must pass.
-- `Any`: at least one specified check must pass.
+- `All`
+- `Any`
 
 ### Basic booleans
 - `LovedItems`
@@ -96,30 +85,27 @@ See [Breeding and Life Stage](Breeding-and-Life-Stage) and [Traits System](Trait
 - `HarvestInteractionContext`
 
 ### Structured requirements
-- `ItemsInHand`
+- `ItemsInHand` (includes `Operator: AnyOf|NoneOf`)
 - `ItemsInInventory`
 - `ItemsEquipped`
 - `Parameter`
+- `NpcHealthPercent`
 - `AlarmState`
 - `NpcState`
 - `PlayerMovementState`
 - `InteractionContext`
 
-### Parameter requirement notes
-- `Parameter.Value` values are string-based in config schema.
-- Matching supports numeric operators when both sides parse as numbers.
-- For booleans, use string values like `"true"` / `"false"`.
-- Parameter matching evaluates across resolved role/global/exec/sensor fallback scopes.
-
 ## Effects
 Common effects include:
 - Ownership/taming: `SetOwner`, `SetTamed`
-- State/role: `SetState`, `SetRole`
-- Item ops: `RemoveItemsHand`, `AddItemsHand`, `RemoveItemsInventory`, `AddItemInventory`
+- State/role: `SetState`, `SetRole`, `ModifyStats`
+- Item operations: `RemoveItemsHand`, `AddItemsHand`, `RemoveItemsInventory`, `AddItemInventory`
 - Presentation: `ShowFloatingText`, `ShowUiMessage`, `PlaySound`, `SpawnParticles`
-- Utility: `ModifyStats`, `Mount`, `DropItem`, `TriggerNpcHook`
+- Utility: `DropItem`, `Mount`, `TriggerNpcHook`
 
-## Recommended Role Instruction Snippet
+`SpawnParticles` also supports attachment targeting via `AttachTarget` (`Position`, `Entity`, `Node`), `AttachNode`, and `OffsetParam`.
+
+## Recommended role snippet
 ```json
 "Actions": [
   {
@@ -130,14 +116,14 @@ Common effects include:
 ]
 ```
 
-Optional action-level overrides:
+Optional action overrides:
 - `ConfigId`
 - `LovedItems`
 - `IsMountable`
 - `IsHarvestable`
 - `HarvestInteractionContext`
 
-## Related Pages
+## Related pages
 - [Config Discovery and Inheritance](Config-Discovery-and-Inheritance)
 - [Actions and Sensors](Actions-and-Sensors)
 - [Hooks and Bridges](Hooks-and-Bridges)

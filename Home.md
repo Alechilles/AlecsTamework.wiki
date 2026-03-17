@@ -1,45 +1,48 @@
-# Alec's Tamework! Wiki (2.2.0)
+# Alec's Tamework! Wiki (2.4.2)
 
-Alec's Tamework! is a modular companion framework for Hytale focused on asset-driven behavior.
+Alec's Tamework! is a modular companion framework for Hytale focused on asset-driven behavior and reusable NPC systems.
 
-## 2.2.0 Highlights
-- Progression systems: happiness, needs, breeding/life stage, and traits.
-- Coop intake policy overlays via `TwCoopConfig`.
-- Expanded commands for progression debugging and balancing.
-- Linked companions UI updates (trait/needs icons and compact status rings).
-- Parent-fallback inheritance support across Tamework asset types.
+## 2.4.x highlights
+- Interaction requirements now include `NpcHealthPercent` comparisons.
+- New sensor `TameworkEffectActive` with optional `MinRemainingSeconds`.
+- Tranquilizer asset set support (`TwGlobalConfig.AssetSets`) plus recipe visibility reconciliation.
+- Command tools support `MaxActive` linked recipients.
+- Linked panel UX added mode/sort/filter controls, active/inactive rows, group assignment, and group manager flows.
+- Role-scoped companion policy (`TwCompanionConfig`) is now the preferred home for ownership/command behavior tuning.
+- HStats integration for anonymous usage metrics with server-owner opt-out (`hstats-server-uuid.txt`).
 
-## Start Here
+## Start here
 1. [Quick-Start](Quick-Start)
 2. [Config Discovery and Inheritance](Config-Discovery-and-Inheritance)
 3. [Interactions (Optimized System)](Interactions-Optimized)
 4. [Interactions (Vanilla Flow)](Interactions-Vanilla)
 5. [Templates](Templates)
 
-## Progression Systems
+## Progression systems
 - [Happiness System](Happiness-System)
 - [Needs System](Needs-System)
 - [Breeding and Life Stage](Breeding-and-Life-Stage)
 - [Traits System](Traits-System)
 - [Coop Integration](Coop-Integration)
 
-## Interaction and Behavior Surface
+## Interaction and behavior surface
 - [Actions and Sensors](Actions-and-Sensors)
 - [Components](Components)
 - [Hooks and Bridges](Hooks-and-Bridges)
 
-## Items
+## Items and command UI
 - [Items Overview](Items)
 - [Spawner Config (TwSpawnerConfig)](Item-Config)
 - [Naming Items](Naming-Items)
 - [Command Items](Command-Items)
 
-## Commands and Debugging
+## Commands and troubleshooting
 - [Commands and Debugging](Commands-and-Debugging)
 - [Troubleshooting](Troubleshooting)
 
-## Asset Families (at a glance)
+## Asset families (at a glance)
 - `Server/Tamework/Global/*.json` -> `TwGlobalConfig`
+- `Server/Tamework/Companion/*.json` -> `TwCompanionConfig`
 - `Server/Tamework/Interactions/*.json` -> `TwInteractionConfig`
 - `Server/Tamework/Items/Spawners/*.json` -> `TwSpawnerConfig`
 - `Server/Tamework/Items/Naming/*.json` -> `TwNameItemConfig`
@@ -52,4 +55,4 @@ Alec's Tamework! is a modular companion framework for Hytale focused on asset-dr
 
 ## Notes
 - `/tw reloadconfig` reloads item-feature configs only (`TwSpawnerConfig`, `TwNameItemConfig`, `TwCommandItemConfig`).
-- Interaction and progression assets are loaded through the asset registry and update via normal asset-load flows.
+- Interaction/progression/policy configs are asset-registry driven and refresh through normal loaded/removed asset events.

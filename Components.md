@@ -1,12 +1,13 @@
 # Components
 
-Tamework includes ECS components and reusable JSON instruction components.
+Tamework includes persisted ECS components and reusable JSON instruction components.
 
-## ECS Components
+## ECS components
 - `TameworkOwnerComponent`
 - `TameworkTamedComponent`
 - `TameworkHookComponent`
 - `TameworkNpcNameComponent`
+- `TameworkMountedNameplateComponent`
 - `TameworkCommandLinksComponent`
 - `TameworkHappinessComponent`
 - `TameworkNeedsComponent`
@@ -15,8 +16,8 @@ Tamework includes ECS components and reusable JSON instruction components.
 - `TameworkAttachmentsComponent`
 - `TameworkLifeStageComponent`
 
-## Instruction Components (JSON assets)
-Core behavior components under `Server/NPC/Roles/_Core/Components` include:
+## Instruction components (JSON assets)
+Core assets under `Server/NPC/Roles/_Core/Components` include:
 - `Component_Tamework_Instruction_Ambient_Idle`
 - `Component_Tamework_Instruction_Wander`
 - `Component_Tamework_Instruction_Hold`
@@ -30,16 +31,18 @@ Core behavior components under `Server/NPC/Roles/_Core/Components` include:
 - `Component_Tamework_Instruction_Command_Move`
 - `Component_Tamework_Instruction_Breeding_Pair`
 - `Component_Tamework_Instruction_Flock_Follow_Wander`
-- `Component_Tamework_Instruction_Needs_Seek_Resource`
 - `Component_Tamework_Instruction_Needs_Seek_Resource_Sensor`
+- `Component_Tamework_Instruction_Needs_Seek_Resource`
 - `Component_Tamework_Instruction_SeekFood_PlayerFollow`
+- `Component_Tamework_Instruction_Aggressive`
+- `Component_Tamework_Sensor_Defend_Attacked_MasterTarget`
+- `Component_Tamework_Sensor_Defend_Hostile_To_MasterTarget`
 
 ## Notes
-- Follow and defend behavior can be swapped/composed through template params and macro references.
-- Needs and breeding are split into sensor-driven entry components and action/consume components.
-- Life stage, traits, and attachment components are persisted and used across capture/respawn and role/model transitions.
+- Life-stage, traits, needs, breeding, and attachment state persist through capture/spawn and death/respawn restore flows.
+- Mounted nameplate visibility handling is separated into `TameworkMountedNameplateComponent` for safe hide/restore transitions.
 
-## Related Pages
+## Related pages
 - [Actions and Sensors](Actions-and-Sensors)
 - [Templates](Templates)
 - [Needs System](Needs-System)

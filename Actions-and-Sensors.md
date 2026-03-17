@@ -1,8 +1,8 @@
 # Actions and Sensors
 
-This page lists Tamework-specific NPC builder actions/sensors and item interactions.
+This page lists Tamework-specific NPC builder actions/sensors/filters and item interactions.
 
-## NPC Action Builder IDs
+## NPC action builder IDs
 - `TameworkInteract`
 - `TameworkInteractPrompt`
 - `TameworkSetOwner`
@@ -16,16 +16,21 @@ This page lists Tamework-specific NPC builder actions/sensors and item interacti
 - `TameworkHarvestDrop`
 - `TameworkDebugMessage`
 
-## NPC Sensor Builder IDs
+## NPC sensor builder IDs
 - `TameworkIsOwner`
 - `TameworkHasOwner`
 - `TameworkIsTamed`
 - `TameworkLifeStage`
 - `TameworkHook`
+- `TameworkEffectActive`
 - `TameworkNeedBelow`
 - `TameworkNeedsResourceTarget`
 
-## Hook Sensor Context Params
+## NPC entity filter builder IDs
+- `TameworkAttitudeFromTargetSlot`
+- `TameworkAttackedTargetSlotRecently`
+
+## Hook sensor context params
 `TameworkHook` exposes:
 - `HookId`
 - `HookPlayerId`
@@ -37,12 +42,12 @@ This page lists Tamework-specific NPC builder actions/sensors and item interacti
 - `HookTargetY`
 - `HookTargetZ`
 
-## Item Interactions
+## Item interactions
 - `TameworkSpawn`
 - `TameworkNameNpc`
 - `TameworkCommand`
 
-## Related Pages
+## Related pages
 - [Interactions (Optimized System)](Interactions-Optimized)
 - [Hooks and Bridges](Hooks-and-Bridges)
 - [Items](Items)

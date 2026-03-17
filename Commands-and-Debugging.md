@@ -1,6 +1,6 @@
 # Commands and Debugging
 
-## /tw Commands
+## `/tw` command list
 - `/tw getowner`
 - `/tw setowner`
 - `/tw gettamed`
@@ -25,27 +25,27 @@
 - `/tw debugspawner [on|off]`
 - `/tw debuglag [on|off]`
 
-## Reload Scope
-`/tw reloadconfig` reloads item feature configs only:
+## Reload scope
+`/tw reloadconfig` reloads item-feature configs only:
 - `TwSpawnerConfig`
 - `TwNameItemConfig`
 - `TwCommandItemConfig`
 
-## High-Value Debug Commands
-- `/tw gethappiness` -> happiness source/value, modifiers, breeding readiness context.
-- `/tw getneeds` -> hunger/thirst values and timing config context.
+## High-value debug commands
+- `/tw gethappiness` -> happiness value/source + breeding readiness/cooldown context.
+- `/tw getneeds` -> hunger/thirst values and timing/config context.
 - `/tw gettraits` -> trait config id/seed/rolled values.
 - `/tw getlifestage` -> stage and growth timing/scaling state.
-- `/tw getalarm` -> verify cooldown/alarm state.
-- `/tw findnpc` -> resolve a UUID and optionally mark it in world.
-- `/tw getflockdebug` -> inspect flock membership/leash-related debug state.
+- `/tw getalarm` -> cooldown/alarm inspection.
+- `/tw findnpc` -> live world lookup for a specific NPC uuid.
+- `/tw getflockdebug` -> flock/direct-follow debug state.
 
-## Debug Toggles
+## Debug toggles
 - `debughook` -> hook emission/consumption diagnostics.
-- `debugprompt` -> interaction prompt-selection diagnostics.
-- `debugspawner` -> spawner raycast/capture diagnostics.
-- `debuglag` -> targeted Tamework lag-probe logs.
+- `debugprompt` -> interaction prompt selection diagnostics.
+- `debugspawner` -> spawner targeting/capture diagnostics.
+- `debuglag` -> targeted lag-probe diagnostics.
 
 ## Notes
-- World-time values in debug output can be negative and still valid.
-- Use ordering comparisons and explicit sentinel checks (`0` for unset) rather than `> 0` assumptions when reading cooldown/timer logs.
+- World-time values can be negative and still valid.
+- For timers/cooldowns, treat `0` as unset sentinel and compare by ordering (avoid `> 0` checks).

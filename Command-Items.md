@@ -1,11 +1,11 @@
 # Command Items (TwCommandItemConfig)
 
-Command items let players link NPCs and dispatch commands from one tool.
+Command items let players link companions and dispatch commands from one tool.
 
-## Asset Location
+## Asset location
 `<ModRoot>/Server/Tamework/Items/Commands/*.json`
 
-## Interaction Wiring
+## Interaction wiring
 ```json
 "Interactions": {
   "Primary": {
@@ -25,20 +25,23 @@ Built-in overrides:
 - `OpenSelectionMenu`
 - `CycleSelection`
 
-## Core Config Areas
-- Recipient selection and gating:
-  - `MembershipMode`
-  - `RequireOwner`
-  - `RequireTamed`
-  - `AllowedRoles`
-  - `Radius`, `MaxTargets`, `RequireLineOfSight`
-- Linking behavior:
-  - `LinkEnabled`
-  - `LinkUseTogglesMembership`
-- Command execution:
-  - `CommandList` with `Steps`, `ModeMapping`, and `Feedback`
+## Core config areas
+Recipient/link controls:
+- `MembershipMode`
+- `RequireOwner`
+- `RequireTamed`
+- `AllowedRoles`
+- `Radius`
+- `MaxTargets`
+- `MaxActive`
+- `RequireLineOfSight`
+- `LinkEnabled`
+- `LinkUseTogglesMembership`
 
-## Step Types
+Execution controls:
+- `CommandList` with `Steps`, `ModeMapping`, and `Feedback`
+
+## Step types
 - `SetState`
 - `SetTarget`
 - `ClearTarget`
@@ -47,14 +50,29 @@ Built-in overrides:
 - `StoreHome`
 - `TriggerHook`
 
-## Linked Companions Panel
-When opening selection menu:
-- Shows linked NPC rows with loaded/unloaded/dead status.
+## Linked companions panel
+When opening the selection menu:
+- Supports panel mode toggle: `LinkedMode` / `NearbyMode`.
+- Supports nearby radius control in nearby mode.
+- Supports sort: `Default`, `Name`, `Species`, `Group`.
+- Supports filter: `None`, `Name`, `Species`, `Group`.
+- Supports active/inactive linked rows (inactive excluded from bulk dispatch).
+- Supports group assignment per row.
+- Supports group manager flow (create/rename/recolor/delete groups).
+- Shows loaded/unloaded/dead status, progression vitals, and cooldown context.
 - Supports per-row `Recall`, `Set Home`, `Return Home`, `Unlink`, and `Revive`.
-- Rows refresh status/health/cooldowns while open.
 
-## Relocation/Revive
-Command relocation and dead-respawn behavior are tuned via `TwGlobalConfig.Command`.
+## Relocation and revive
+- Loaded and unloaded relocation flows are both supported.
+- Unloaded relocation is queued and retried with chunk-preload handling.
+- Dead companion revive uses persisted death snapshots and cooldown policy.
+
+Policy/tuning split:
+- Shared relocation infrastructure: `TwGlobalConfig.Command`
+- Role-scoped companion behavior policy: `TwCompanionConfig.Command`
+
+## Feedback note
+Command feedback sounds play locally for the using player and in-world for nearby players.
 
 ## Inheritance
 `TwCommandItemConfig` supports parent fallback inheritance.
@@ -62,7 +80,7 @@ Command relocation and dead-respawn behavior are tuned via `TwGlobalConfig.Comma
 ## Reload
 Run `/tw reloadconfig` after editing command item configs.
 
-## Related Pages
+## Related pages
 - [Items](Items)
 - [Commands and Debugging](Commands-and-Debugging)
 - [Config Discovery and Inheritance](Config-Discovery-and-Inheritance)
