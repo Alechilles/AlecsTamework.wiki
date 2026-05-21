@@ -42,6 +42,7 @@ Alec's Tamework! is a modular companion framework for Hytale focused on asset-dr
 ## Items and command UI
 - [Items Overview](Items)
 - [Spawner Config (TwSpawnerConfig)](Item-Config)
+- [Spawner Icon Generation](Spawner-Icon-Generation)
 - [Naming Items](Naming-Items)
 - [Command Items](Command-Items)
 

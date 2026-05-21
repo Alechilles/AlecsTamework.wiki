@@ -24,6 +24,7 @@
   - `IconDefault`
   - `IconOverrides`
   - `IconOverridesByRole`
+  - `IconOverrideGroups`
 
 ## Inheritance
 `TwSpawnerConfig` supports parent fallback inheritance. Child configs can override only selected fields and inherit the rest.
@@ -37,4 +38,5 @@ Run `/tw reloadconfig` after editing spawner config assets.
 
 ## Related Pages
 - [Items](Items)
+- [Spawner Icon Generation](Spawner-Icon-Generation)
 - [Config Discovery and Inheritance](Config-Discovery-and-Inheritance)
