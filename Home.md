@@ -1,4 +1,4 @@
-# Alec's Tamework! Wiki (2.4.2)
+# Alec's Tamework! Wiki (2.4.4)
 
 Alec's Tamework! is a modular companion framework for Hytale focused on asset-driven behavior and reusable NPC systems.
 
@@ -10,6 +10,10 @@ Alec's Tamework! is a modular companion framework for Hytale focused on asset-dr
 - Linked panel UX added mode/sort/filter controls, active/inactive rows, group assignment, and group manager flows.
 - Role-scoped companion policy (`TwCompanionConfig`) is now the preferred home for ownership/command behavior tuning.
 - HStats integration for anonymous usage metrics with server-owner opt-out (`hstats-server-uuid.txt`).
+- Linked panel now supports strict lost-companion recovery (`LOST` status + stale-original suppression mapping) and nearby-only `Release`/`Cull` actions.
+- Command travel policy is role-scoped under `TwCompanionConfig.Command.Travel` (`CrossWorldRecallEnabled`, `OnTransferFailure`, `FollowMasterOnWorldChange`, `FollowMasterOnWorldChangeStateFilter`).
+- Feed trough support now includes staged water variants, bucket refill mappings, and needs hydration consumption from trough water charges.
+- `/tw debugdespawn` now supports optional role filters (`RoleName`, `all`, `clear`) while default mode tracks all tamed companions.
 
 ## Start here
 1. [Quick-Start](Quick-Start)
@@ -29,6 +33,11 @@ Alec's Tamework! is a modular companion framework for Hytale focused on asset-dr
 - [Actions and Sensors](Actions-and-Sensors)
 - [Components](Components)
 - [Hooks and Bridges](Hooks-and-Bridges)
+- [NPC Template Patches](NPC-Template-Patches)
+- [NPC Template Patch Operations](NPC-Template-Patch-Operations)
+- [NPC Template Patch Macros](NPC-Template-Patch-Macros)
+- [NPC Template Patch Workflow](NPC-Template-Patch-Workflow)
+- [NPC Template Patch Troubleshooting](NPC-Template-Patch-Troubleshooting)
 
 ## Items and command UI
 - [Items Overview](Items)
@@ -52,6 +61,7 @@ Alec's Tamework! is a modular companion framework for Hytale focused on asset-dr
 - `Server/Tamework/Breeding/*.json` -> `TwBreedingConfig`
 - `Server/Tamework/Traits/*.json` -> `TwTraitConfig`
 - `Server/Tamework/Farming/Coops/*.json` -> `TwCoopConfig`
+- `Server/Tamework/Patches/**/*.json` -> optional NPC template patches
 
 ## Notes
 - `/tw reloadconfig` reloads item-feature configs only (`TwSpawnerConfig`, `TwNameItemConfig`, `TwCommandItemConfig`).
