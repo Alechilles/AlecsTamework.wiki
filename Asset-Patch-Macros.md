@@ -1,4 +1,4 @@
-# NPC Template Patch Macros
+# Asset Patch Macros
 
 Macros are shortcuts for common Tamework behavior branches. They keep patch files readable, but they still need explicit placement.
 
@@ -30,6 +30,24 @@ It inserts:
 
 - A prompt branch with `TameworkInteractPrompt`.
 - An interaction branch with `HasInteracted`, target locking, and `TameworkInteract`.
+
+```json
+{
+  "Id": "add-interaction-bridge",
+  "Op": "Macro",
+  "Macro": "TameworkInteractionBridge",
+  "Path": "/InteractionInstruction/Instructions",
+  "Position": "After",
+  "Find": {
+    "$Comment": "Patch anchor: interactions"
+  },
+  "Options": {
+    "ActionFields": {
+      "ConfigId": "TwIntMyCow"
+    }
+  }
+}
+```
 
 `ActionFields` are copied onto both Tamework interaction actions. The macro adds idempotency checks for the generated Tamework action types.
 
@@ -90,4 +108,4 @@ It inserts:
 
 Use raw `Insert` when the branch needs several sensors, actions, motions, state transitions, or custom ordering that does not match a macro.
 
-Do not put Tamework-only action or sensor references in the base template. Keep the base template valid without Tamework and add Tamework references only through patch files.
+Do not put Tamework-only action or sensor references in the base asset. Keep the base asset valid without Tamework and add Tamework references only through patch files.

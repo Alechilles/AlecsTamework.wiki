@@ -1,10 +1,12 @@
-# NPC Template Patch Workflow
+# Asset Patch Workflow
 
-The safest patchable template is a normal base-game template first and a Tamework template second. Build the unpatched version so it validates and plays correctly without Tamework, then add optional patches that upgrade it when Tamework is installed.
+The safest patchable asset is a normal base-game asset first and a Tamework asset second. Build the unpatched version so it validates and plays correctly without Tamework, then add optional patches that upgrade it when Tamework is installed.
 
-## 1. Keep the Base Template Valid
+The same rule applies to every optional asset patch target. Keep the base item, projectile, particle, drop table, entity effect, or Tamework config valid on its own, then let `Server/Tamework/Patches` add Tamework-only fields when the framework is present.
 
-Do not place Tamework-only actions, sensors, motions, components, states, or parameters directly in the base template if the source mod should work without Tamework.
+## 1. Keep the Base Asset Valid
+
+Do not place Tamework-only actions, sensors, motions, components, states, parameters, item actions, or config references directly in the base asset if the source mod should work without Tamework.
 
 ```json
 {
@@ -66,6 +68,30 @@ Server/Tamework/Patches/MyMod/Livestock/MyCow.json
 }
 ```
 
+For item assets, target the base item and insert Tamework-only actions into the relevant action array:
+
+```json
+{
+  "Id": "MyMod_CommandItem_Tamework",
+  "Target": "Server/Item/Items/Commands/MyCommandItem.json",
+  "Operations": [
+    {
+      "Id": "add-command-action",
+      "Op": "Insert",
+      "Path": "/RootItemInteraction/Actions",
+      "Position": "End",
+      "Existing": {
+        "Type": "TameworkCommand"
+      },
+      "Value": {
+        "Type": "TameworkCommand",
+        "ConfigId": "TwCommandItem_MyCommandItem"
+      }
+    }
+  ]
+}
+```
+
 ## 4. Add Setup Before Behavior
 
 Merge parameters before using them:
@@ -86,7 +112,17 @@ Merge parameters before using them:
 }
 ```
 
-Add states before transitions, sensors, or actions reference them.
+Add states before transitions, sensors, or actions reference them:
+
+```json
+{
+  "Id": "add-follow-state",
+  "Op": "Add",
+  "Path": "/_ExportStates/-",
+  "Value": "Follow",
+  "Required": false
+}
+```
 
 ## 5. Insert Behavior Safely
 
@@ -134,14 +170,32 @@ Use `Priority` when order matters across files. Lower priority runs first.
 
 ## 7. Test Both Modes
 
-Test without Tamework to confirm the base role/template validates. Test with Tamework by starting the server, running `/tw patches status`, spawning the NPC, running `/tw patches reload`, and spawning again.
+Without Tamework:
+
+1. Remove or disable Tamework.
+2. Start the game or server.
+3. Confirm the base role/template validates.
+4. Spawn the NPC and verify its base behavior.
+
+With Tamework:
+
+1. Install Tamework and the source mod.
+2. Start the server.
+3. Run `/tw patches status`.
+4. Spawn the NPC.
+5. Verify the Tamework behavior.
+6. Run `/tw patches reload`.
+7. Spawn or use the patched target again and verify there are no duplicate interactions, missing builders, or stale item actions.
+8. Run `/tw patches status` and check whether any generated target is listed as restart-required.
 
 ## Checklist
 
-- The base template has no Tamework-only references.
+- The base asset has no Tamework-only references.
+- Item, projectile, particle, drop, entity-effect, and config targets stay valid before patches run.
 - Patch files live under `Server/Tamework/Patches`.
 - Operations that create parameters run before operations that use them.
 - Operations that create states run before operations that reference them.
 - Inserts use stable anchors instead of indexes.
 - Inserts include `Existing` unless duplication is impossible.
 - Runtime reload is tested after startup validation.
+- Restart-required targets are documented for users or server operators.

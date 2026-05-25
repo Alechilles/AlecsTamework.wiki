@@ -1,4 +1,4 @@
-# NPC Template Patch Operations
+# Asset Patch Operations
 
 Raw operations edit JSON directly with explicit paths and values. Use them for setup, custom branches, and anything that does not fit a macro.
 
@@ -23,7 +23,7 @@ Raw operations edit JSON directly with explicit paths and values. Use them for s
 - `~1` means `/` inside a path token.
 - `~0` means `~` inside a path token.
 
-Parent paths must already exist. Patches are meant to modify known template structure, not create an entire template from nothing.
+Parent paths must already exist. Patches are meant to modify known asset structure, not create an entire asset from nothing.
 
 ## Required
 
@@ -111,11 +111,11 @@ Use `Merge` for parameters, nested settings, and small config fragments.
 }
 ```
 
-Prefer anchor-based replacement patterns over index-based removes when possible.
+Prefer anchor-based replacement patterns over index-based removes when possible. Indexes are fragile if the target template changes.
 
 ## Insert
 
-`Insert` inserts a value into an array. It is the most important operation for NPC behavior patches because it can place a branch near a stable anchor.
+`Insert` inserts a value into an array. It is the most useful operation for behavior and interaction patches because it can place a branch near a stable anchor.
 
 ```json
 {
@@ -134,6 +134,7 @@ Prefer anchor-based replacement patterns over index-based removes when possible.
     }
   },
   "Value": {
+    "$Comment": "Tamework patch: follow behavior",
     "Instructions": [
       {
         "Reference": "Component_Tamework_Instruction_Follow"
@@ -155,6 +156,16 @@ Prefer anchor-based replacement patterns over index-based removes when possible.
 }
 ```
 
+Nested fields are supported:
+
+```json
+"Find": {
+  "Sensor": {
+    "Type": "HasInteracted"
+  }
+}
+```
+
 Use `$Contains` to match inside an array:
 
 ```json
@@ -171,4 +182,12 @@ Use `$Contains` to match inside an array:
 
 ## Ordering
 
-Disabled patches are ignored. Enabled patches are sorted by `Priority`, then `Id`. Operations run in the order listed, and macros expand inline at their position.
+For one target:
+
+1. Disabled patches are ignored.
+2. Patches are sorted by `Priority`, lowest first.
+3. Patches with the same priority are sorted by `Id`.
+4. Operations run in the order listed.
+5. Macro operations expand inline at their position.
+
+This lets one operation create an anchor and a later operation use it.

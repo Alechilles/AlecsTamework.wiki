@@ -33,11 +33,11 @@ Alec's Tamework! is a modular companion framework for Hytale focused on asset-dr
 - [Actions and Sensors](Actions-and-Sensors)
 - [Components](Components)
 - [Hooks and Bridges](Hooks-and-Bridges)
-- [NPC Template Patches](NPC-Template-Patches)
-- [NPC Template Patch Operations](NPC-Template-Patch-Operations)
-- [NPC Template Patch Macros](NPC-Template-Patch-Macros)
-- [NPC Template Patch Workflow](NPC-Template-Patch-Workflow)
-- [NPC Template Patch Troubleshooting](NPC-Template-Patch-Troubleshooting)
+- [Asset Patches](Asset-Patches)
+- [Asset Patch Operations](Asset-Patch-Operations)
+- [Asset Patch Macros](Asset-Patch-Macros)
+- [Asset Patch Workflow](Asset-Patch-Workflow)
+- [Asset Patch Troubleshooting](Asset-Patch-Troubleshooting)
 
 ## Items and command UI
 - [Items Overview](Items)
@@ -62,7 +62,7 @@ Alec's Tamework! is a modular companion framework for Hytale focused on asset-dr
 - `Server/Tamework/Breeding/*.json` -> `TwBreedingConfig`
 - `Server/Tamework/Traits/*.json` -> `TwTraitConfig`
 - `Server/Tamework/Farming/Coops/*.json` -> `TwCoopConfig`
-- `Server/Tamework/Patches/**/*.json` -> optional NPC template patches
+- `Server/Tamework/Patches/**/*.json` -> optional asset patches for JSON-like server targets
 
 ## Notes
 - `/tw reloadconfig` reloads item-feature configs only (`TwSpawnerConfig`, `TwNameItemConfig`, `TwCommandItemConfig`).
